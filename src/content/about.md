@@ -38,7 +38,7 @@ toolbox:
 
 I knew I wanted to be a physicist from the age of eight, so I studied physics and computer science, and then did a PhD in applied physics. Somewhere in the middle of that PhD, after three months spent aligning an optical setup, I realised that I enjoy programming more. You get feedback fast, and you can build almost anything.
 
-I worked as a physicist and programmer, then programmed for physicists, and later spent several years programming for neurobiologists at the Olfaction Lab of the Weizmann Institute of Science. There I built web sites, integrated systems, and mobile apps, the latest where I headed the development of the [SMELLiT](/work/smellit/) research app.
+I worked as a physicist and programmer, then programmed for physicists, and later spent several years programming for neurobiologists at the Olfaction Lab of the Weizmann Institute of Science. There I built web sites, integrated systems, and mobile apps. Most recently, I headed the development of the [SMELLiT](/work/smellit/) research app.
 
 I still teach an introductory course on lab automation at the Weizmann Institute as an external lecturer, and I taught computer science in high school for four years.
 
