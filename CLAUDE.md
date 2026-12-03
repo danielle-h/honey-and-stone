@@ -7,6 +7,7 @@ Brand: follow `brand/BRAND.md`. Use the logo and icon files in `brand/` as-is (n
 Font exception: the site sets its text in **Literata** (npm `@fontsource-variable/literata`, imported in `src/layouts/Base.astro`) instead of the brand's Fraunces, because Danielle dislikes Fraunces' "f". Labels and code stay in JetBrains Mono. The logo files are unaffected (their letters are outlines).
 
 - Case studies: one Markdown file per project in `src/content/work/` (schema in `src/content.config.ts`).
+- About page text and side boxes: `src/content/about.md` (layout in `src/pages/about.astro`).
 - Services, writing links, testimonials, socials: `src/data/site.ts`.
 - Styles: `src/styles/global.css` (brand tokens + theme roles, light and dark).
 - The personal site (danielle-honig.com) is a separate repo: `../danielle-h.github.io`.
