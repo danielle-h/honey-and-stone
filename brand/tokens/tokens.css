@@ -1,0 +1,51 @@
+/* Honey & Stone — design tokens
+   Fonts: self-host the files in ../fonts, or use the Google Fonts link in BRAND.md. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand colours */
+  --hs-honey: #D9962B;        /* the drip; buttons; accents */
+  --hs-honey-light: #E6B04A;  /* the "&" and accents on dark backgrounds */
+  --hs-honey-deep: #8A5A12;   /* the "&" and honey-coloured text on light backgrounds (passes AA) */
+  --hs-stone: #4A4642;        /* the stone block; dark surfaces */
+  --hs-stone-light: #6B665F;  /* the stone block on dark backgrounds */
+
+  /* Neutrals */
+  --hs-ink: #2A2724;          /* body text and headings on light */
+  --hs-ink-muted: #5E5A55;    /* secondary text, tagline on light */
+  --hs-night: #1F1D1B;        /* dark background */
+  --hs-paper: #EFEAE2;        /* primary light background */
+  --hs-paper-light: #F7F4EF;  /* alternate light background */
+  --hs-cream: #F3EFE8;        /* text on dark */
+  --hs-line: #D9D3C9;         /* borders and dividers on light */
+  --hs-mist: #B8B2AA;         /* secondary text on dark */
+
+  /* Type */
+  --hs-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --hs-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Fraunces must be set non-wonky (WONK 0) to get the clean "&", "n", "h" and "m" used in the logo. */
+  --hs-fraunces-settings: "WONK" 0, "SOFT" 0;
+
+  /* Shape */
+  --hs-radius: 6px;
+  --hs-radius-icon: 21%;      /* app-icon corner radius relative to its size */
+}
+
+/* Typical usage */
+.hs-display { font-family: var(--hs-font-display); font-variation-settings: var(--hs-fraunces-settings); font-weight: 600; letter-spacing: -0.01em; }
+.hs-amp     { font-weight: 400; color: var(--hs-honey-deep); }
+.hs-tagline { font-family: var(--hs-font-mono); font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hs-ink-muted); }

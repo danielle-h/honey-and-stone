@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="lost">
+    <canvas class="honey" aria-hidden="true"></canvas>
+    <div class="wrap content">
+      <p class="label">Error 404</p>
+      <p class="code" aria-hidden="true">4<span>0</span>4</p>
+      <h1>This page has dripped away.</h1>
+      <p class="lede">The page you were looking for isn't here. It may have moved, or the link may be wrong.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="/">Back to the home page</a>
+        <a class="btn btn--ghost" href="/work/">See the work</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    position: relative;
+    min-height: max(34rem, calc(100vh - 4.25rem));
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding-block: 7rem 9rem;
+  }
+  .honey {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .content { position: relative; text-align: center; }
+  .label { margin-bottom: 0; }
+  .code {
+    font-size: clamp(6rem, 20vw, 12rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 0.1em 0 0.15em;
+  }
+  .code span { color: var(--accent-text); }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .lede { color: var(--muted); max-width: 32rem; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+</style>
+
+<script>
+  // Honey dripping from the top edge, drops falling into a pool at the bottom.
+  const HONEY = '#D9962B';
+  const HONEY_LIGHT = '#E6B04A';
+  const HONEY_DEEP = '#B97A1C';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.honey')!;
+  const ctx = canvas.getContext('2d')!;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W = 0, H = 0;
+  const BAND = 26;          // height of the honey band at the top
+  const POOL_START = 14;    // starting depth of the pool
+  const POOL_MAX = 70;      // the pool stops rising here
+  let poolLevel = POOL_START;
+
+  type Drip = { x: number; w: number; len: number; target: number; speed: number; state: 'wait' | 'grow' | 'retract'; wait: number };
+  type Drop = { x: number; y: number; r: number; vy: number };
+  type Ripple = { x: number; amp: number; t: number; width: number };
+
+  let drips: Drip[] = [];
+  const drops: Drop[] = [];
+  const ripples: Ripple[] = [];
+  const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+  function newDrip(x: number, initial: boolean): Drip {
+    const w = rand(9, 18);
+    const target = rand(50, Math.max(60, Math.min(220, H * 0.35)));
+    return {
+      x, w, target,
+      len: initial ? rand(4, target * 0.9) : 4,
+      speed: rand(6, 16),
+      state: initial ? 'grow' : 'wait',
+      wait: rand(0.5, 4),
+    };
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width; H = rect.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drips = [];
+    const gap = W < 600 ? 55 : 85;
+    for (let x = rand(10, gap); x < W - 10; x += rand(gap * 0.6, gap * 1.4)) drips.push(newDrip(x, true));
+  }
+
+  const bulbRadius = (d: Drip) => d.w * 0.5 + d.w * 0.45 * Math.min(1, d.len / d.target);
+
+  function poolSurface(x: number, time: number) {
+    let y = H - poolLevel + Math.sin(x * 0.012 + time * 0.8) * 2.2 + Math.sin(x * 0.031 - time * 0.5) * 1.2;
+    for (const r of ripples) {
+      const dx = (x - r.x) / r.width;
+      y -= r.amp * Math.exp(-dx * dx) * Math.cos(r.t * 9) * Math.exp(-r.t * 2.2);
+    }
+    return y;
+  }
+
+  function update(dt: number, time: number) {
+    for (const d of drips) {
+      if (d.state === 'wait') {
+        d.wait -= dt;
+        if (d.wait <= 0) d.state = 'grow';
+      } else if (d.state === 'grow') {
+        // Honey speeds up a little as the bulb gets heavier.
+        d.len += d.speed * (0.6 + d.len / d.target) * dt;
+        if (d.len >= d.target) {
+          drops.push({ x: d.x, y: BAND + d.len, r: bulbRadius(d) * 0.95, vy: d.speed * 2 });
+          d.state = 'retract';
+        }
+      } else {
+        d.len -= Math.max(30, d.len * 5) * dt;
+        if (d.len <= 4) Object.assign(d, newDrip(d.x, false));
+      }
+    }
+
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const p = drops[i];
+      p.vy += 1100 * dt;
+      p.y += p.vy * dt;
+      if (p.y + p.r >= poolSurface(p.x, time)) {
+        ripples.push({ x: p.x, amp: Math.min(14, p.r * 1.1), t: 0, width: p.r * 3.2 });
+        poolLevel = Math.min(POOL_MAX, poolLevel + ((p.r * p.r * Math.PI) / Math.max(W, 1)) * 4);
+        drops.splice(i, 1);
+      }
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].t += dt;
+      if (ripples[i].t > 2.5) ripples.splice(i, 1);
+    }
+  }
+
+  function shine(x: number, y: number, r: number) {
+    ctx.fillStyle = HONEY_LIGHT;
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.38, y - r * 0.28, r * 0.18, r * 0.32, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawBand(time: number) {
+    ctx.fillStyle = HONEY;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(W, 0);
+    for (let x = W; x >= -8; x -= 8) ctx.lineTo(x, BAND + Math.sin(x * 0.02 + time * 0.3) * 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawDrip(d: Drip) {
+    if (d.len <= 0) return;
+    const top = BAND - 3;
+    const tip = BAND + d.len;
+    const hw = d.w / 2;
+    const neck = hw * 0.72;
+    const sh = Math.min(hw * 1.3, d.len * 0.6);
+    const r = bulbRadius(d);
+
+    ctx.fillStyle = HONEY;
+    ctx.beginPath();
+    ctx.moveTo(d.x - hw - sh, top);
+    ctx.quadraticCurveTo(d.x - hw, top, d.x - hw, top + sh);
+    ctx.lineTo(d.x - neck, tip);
+    ctx.lineTo(d.x + neck, tip);
+    ctx.lineTo(d.x + hw, top + sh);
+    ctx.quadraticCurveTo(d.x + hw, top, d.x + hw + sh, top);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(d.x, tip, r, 0, Math.PI * 2);
+    ctx.fill();
+    shine(d.x, tip, r);
+  }
+
+  function drawDrop(p: Drop) {
+    // Teardrop: pointed on top, round at the bottom, longer as it speeds up.
+    const stretch = Math.min(0.7, p.vy / 1200);
+    const top = p.y - p.r * (1.6 + stretch * 2);
+    ctx.fillStyle = HONEY;
+    ctx.beginPath();
+    ctx.moveTo(p.x, top);
+    ctx.bezierCurveTo(p.x + p.r * 0.35, p.y - p.r * 1.1, p.x + p.r, p.y - p.r * 0.5, p.x + p.r, p.y);
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI);
+    ctx.bezierCurveTo(p.x - p.r, p.y - p.r * 0.5, p.x - p.r * 0.35, p.y - p.r * 1.1, p.x, top);
+    ctx.fill();
+    shine(p.x, p.y, p.r);
+  }
+
+  function drawPool(time: number) {
+    const grad = ctx.createLinearGradient(0, H - POOL_MAX - 10, 0, H);
+    grad.addColorStop(0, HONEY);
+    grad.addColorStop(1, HONEY_DEEP);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 6; x += 6) ctx.lineTo(x, poolSurface(x, time));
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // A soft highlight just under the surface.
+    ctx.strokeStyle = HONEY_LIGHT;
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x <= W + 6; x += 6) {
+      const y = poolSurface(x, time) + 3;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function draw(time: number) {
+    ctx.clearRect(0, 0, W, H);
+    drawPool(time);
+    for (const p of drops) drawDrop(p);
+    for (const d of drips) drawDrip(d);
+    drawBand(time);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (reduceMotion) {
+    // No animation: show a still frame with the drips part-way down.
+    draw(0);
+  } else {
+    let last = performance.now();
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      update(dt, now / 1000);
+      draw(now / 1000);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+</script>

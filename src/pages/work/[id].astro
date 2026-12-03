@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    <header class="section head">
+      <div class="wrap">
+        <a class="back" href="/work/">← All work</a>
+        <p class="label">{d.client}</p>
+        <h1>{d.title}</h1>
+        <p class="summary">{d.summary}</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>{d.role}</dd></div>
+          <div><dt>When</dt><dd>{d.years}</dd></div>
+          <div><dt>Stack</dt><dd><ul class="chips">{d.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
+        </dl>
+        {d.links.length > 0 && (
+          <div class="links">
+            {d.links.map((l, i) => <a class={i === 0 ? 'btn btn--primary' : 'btn btn--ghost'} href={l.url}>{l.label} ↗</a>)}
+          </div>
+        )}
+      </div>
+    </header>
+
+    {d.image && (
+      <div class="wrap">
+        <figure class="hero-img"><img src={d.image} alt={d.imageAlt ?? ''} /></figure>
+      </div>
+    )}
+
+    <div class="section body">
+      <div class="wrap">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+
+    <section class="stone next">
+      <div class="wrap">
+        <h2>Need something like this?</h2>
+        <a class="btn btn--primary" href="/contact/">Let's talk →</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .head { padding-bottom: 2.5rem; }
+  .back { font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none; display: inline-block; margin-bottom: 2rem; }
+  .summary { font-size: 1.3rem; color: var(--muted); max-width: 42rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 3rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+  dd { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero-img { margin: 0; border-radius: calc(var(--radius) * 2); overflow: hidden; border: 1px solid var(--line); background: var(--hs-stone) url('/brand/stone-tile.svg') repeat; display: grid; place-items: center; max-height: 32rem; }
+  .hero-img img { max-height: 32rem; width: auto; }
+  .body { padding-top: 2rem; }
+  .next { padding-block: 3.5rem; }
+  .next .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .next h2 { margin: 0; }
+  @media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
+</style>

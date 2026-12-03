@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work" description="Selected projects by Danielle Honigstein: research apps, mobile apps, apps for hardware, and games.">
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Work</p>
+      <h1>Selected projects</h1>
+      <p class="intro">Research apps for science, mobile apps for a hardware startup, and products of my own. Each one shows what I did and what I was responsible for.</p>
+      <div class="grid">
+        {work.map((w) => (
+          <WorkCard id={w.id} title={w.data.title} client={w.data.client} summary={w.data.summary}
+            stack={w.data.stack} image={w.data.image} imageAlt={w.data.imageAlt} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { color: var(--muted); font-size: 1.2rem; max-width: 40rem; margin-bottom: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

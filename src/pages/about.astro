@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const skills = [
+  { group: 'Mobile', items: ['Flutter / Dart', 'Android (Java)', 'Swift'] },
+  { group: 'Science & data', items: ['Python', 'Matlab', 'LabVIEW'] },
+  { group: 'Hardware', items: ['Arduino', 'Embedded C', 'Bluetooth LE'] },
+  { group: 'Web', items: ['HTML, CSS, JavaScript', 'PHP / Drupal'] },
+  { group: 'Creative', items: ['Unity / C#', 'Processing', 'p5.js'] },
+];
+---
+<Base title="About" description="Danielle Honigstein: physicist, programmer and teacher, building software for science, devices and people.">
+  <section class="section">
+    <div class="wrap grid">
+      <div class="prose">
+        <p class="label">About</p>
+        <h1>Hi, I'm Danielle.</h1>
+        <p class="lede">I'm a physicist who fell in love with programming, and I've been building software for scientists, startups and everyday people ever since.</p>
+
+        <p>I knew I wanted to be a physicist from the age of eight, so I studied physics and computer science, and then did a PhD in applied physics. Somewhere in the middle of that PhD, after three months spent aligning an optical setup, I realised that what I enjoyed most was the programming. You get feedback fast, and you can build almost anything.</p>
+
+        <p>I worked as a physicist and programmer, then programmed for physicists, and later spent several years programming for neurobiologists at the Olfaction Lab of the Weizmann Institute of Science, where I headed the development of the <a href="/work/smellit/">SMELLiT</a> research app. I no longer work there.</p>
+
+        <p>I teach an introductory course on lab automation as an external lecturer, and I taught computer science in a high school for two years.</p>
+
+        <p>I've also built mobile apps for <a href="/work/sniff-logic/">Sniff Logic</a>, a startup that turns nasal airflow into communication, and I publish apps and games of my own under the Honey &amp; Stone name.</p>
+
+        <h2>Why "Honey &amp; Stone"?</h2>
+        <p>First, it's my name: Honigstein means "honey stone".</p>
+        <p>It's also how I think about software, because good software needs both. Stone is the architecture: structure, tests and code that someone else can maintain in two years. Honey is the art: the part people actually touch, which should feel effortless. I care about both.</p>
+
+        <h2>What that means for you</h2>
+        <ul>
+          <li><strong>I understand the science.</strong> If your project involves experiments, signals, sensors or data, you don't need to translate it for me.</li>
+          <li><strong>I can do the whole job.</strong> App, hardware link, backend glue, store release and documentation.</li>
+          <li><strong>I explain things clearly.</strong> Years of teaching mean you always know where the project stands and why.</li>
+        </ul>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <p class="label">At a glance</p>
+          <dl>
+            <dt>Education</dt><dd>PhD, Applied Physics<br />MSc, Applied Physics<br />BSc, Physics &amp; Computer Science</dd>
+            <dt>Based in</dt><dd>Jerusalem, Israel · working remotely worldwide</dd>
+            <dt>Languages</dt><dd>English, Hebrew</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <p class="label">Toolbox</p>
+          {skills.map((s) => (
+            <div class="skill">
+              <h3>{s.group}</h3>
+              <ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <a class="btn btn--primary" href="/contact/">Work with me →</a>
+        <p class="personal">Looking for my music, generative art or physics musings? They live on <a href={site.personalSite}>danielle-honig.com</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .lede { font-size: 1.35rem; color: var(--muted); }
+  .side { display: grid; gap: 1.25rem; position: sticky; top: 6rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: 1.5rem; }
+  dl { margin: 0; display: grid; gap: 0.25rem; }
+  dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-top: 0.75rem; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0; }
+  .skill + .skill { margin-top: 1rem; }
+  .skill h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .side .btn { justify-content: center; }
+  .personal { font-size: 0.95rem; color: var(--muted); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

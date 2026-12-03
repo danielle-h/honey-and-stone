@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, socials } from '../data/site';
+const linkedin = socials.find((s) => s.label === 'LinkedIn')!;
+---
+<Base title="Contact" description="Tell Danielle Honigstein about your app, research software or device project.">
+  <section class="section">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Contact</p>
+        <h1>Let's build something solid.</h1>
+        <p class="lede">Tell me a little about your project: what it should do, who it's for, and any timeline or budget you have in mind. It's fine if it's still a rough idea.</p>
+        <p class="alt">Prefer LinkedIn? <a href={linkedin.url}>Message me there</a>.</p>
+      </div>
+
+      <form class="form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={site.formKey} />
+        <input type="hidden" name="subject" value="New enquiry from honey-and-stone.com" />
+        <input type="hidden" name="from_name" value="Honey & Stone website" />
+        <input type="hidden" name="redirect" value={`${site.url}/thanks/`} />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label>Your name<input name="name" required autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Company or lab <span>(optional)</span><input name="company" autocomplete="organization" /></label>
+        <label>What kind of project?
+          <select name="project_type">
+            <option>Mobile app</option>
+            <option>Research software</option>
+            <option>App for a device / hardware</option>
+            <option>Interactive or visual project</option>
+            <option>Workshop or talk</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Tell me about it<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn btn--primary" type="submit">Send →</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .lede { font-size: 1.25rem; color: var(--muted); }
+  .alt { font-family: var(--font-mono); font-size: 0.9rem; }
+  .form { display: grid; gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  label { display: grid; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.85rem; }
+  label span { color: var(--muted); }
+  input, select, textarea {
+    font: inherit;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.7em 0.8em;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--hs-honey); outline-offset: 1px; border-color: transparent; }
+  .hp { display: none; }
+  button { justify-self: start; border: 0; cursor: pointer; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
