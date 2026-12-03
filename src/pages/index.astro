@@ -1,29 +1,34 @@
 ---
+// Layout of the home page. The text comes from src/content/home.md.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { services, writing, testimonials, socials, workshops, talks } from '../data/site';
+import { socials } from '../data/site';
+import { frontmatter as home } from '../content/home.md';
 
 const work = (await getCollection('work'))
   .filter((w) => w.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 const medium = socials.find((s) => s.label === 'Medium')!;
+
+// Headings: *stars* in home.md mark words shown in honey colour.
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const honey = (s: string, cls = 'honey') => escape(s).replace(/\*([^*]+)\*/g, `<span class="${cls}">$1</span>`);
+
+const { hero, highlights, services, work: workText, process, teaching, testimonials, writing, cta } = home;
 ---
-<Base>
+<Base description={home.description}>
   <!-- Hero -->
   <section class="hero">
     <div class="drip" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="label honey-label">Danielle Honigstein, PhD · Freelance developer</p>
-        <h1><span class="honey">The art</span> and architecture <span class="honey">of code</span></h1>
-        <p class="lede">
-          Mobile apps, research software, and integrated hardware–software systems, designed with care and built to last.
-          A physicist, a programmer and a creative thinker, I'm at my best where science, technology and people come together.
-        </p>
+        <p class="label honey-label">{hero.label}</p>
+        <h1 set:html={honey(hero.heading)} />
+        <p class="lede">{hero.lede}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/contact/">Start a project</a>
-          <a class="btn btn--ghost" href="/work/">See the work</a>
+          <a class="btn btn--primary" href="/contact/">{hero.primaryButton}</a>
+          <a class="btn btn--ghost" href="/work/">{hero.secondaryButton}</a>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true">
@@ -36,25 +41,22 @@ const medium = socials.find((s) => s.label === 'Medium')!;
   <!-- Proof strip -->
   <section class="strip" aria-label="Highlights">
     <div class="wrap strip-grid">
-      <div><strong>PhD</strong><span>Applied physics</span></div>
-      <div><strong>Lecturer</strong><span>Courses, workshops &amp; conference talks</span></div>
-      <div><strong>Android &amp; iOS</strong><span>Apps shipped to the stores</span></div>
-      <div><strong>Hardware</strong><span>Bluetooth, Arduino, firmware</span></div>
+      {highlights.map((h: any) => <div><strong>{h.title}</strong><span>{h.text}</span></div>)}
     </div>
   </section>
 
   <!-- Services -->
   <section id="services" class="section">
     <div class="wrap">
-      <p class="label">What I do</p>
-      <h2>Software built like stone, <span class="sweet">finished like honey.</span></h2>
+      <p class="label">{services.label}</p>
+      <h2 set:html={honey(services.heading, 'sweet')} />
       <div class="services">
-        {services.map((s, i) => (
+        {services.items.map((s: any, i: number) => (
           <article class="service">
             <span class="num">0{i + 1}</span>
             <h3>{s.title}</h3>
-            <p>{s.body}</p>
-            <ul class="chips">{s.stack.map((t) => <li>{t}</li>)}</ul>
+            <p>{s.text}</p>
+            <ul class="chips">{s.stack.map((t: string) => <li>{t}</li>)}</ul>
           </article>
         ))}
       </div>
@@ -66,10 +68,10 @@ const medium = socials.find((s) => s.label === 'Medium')!;
     <div class="wrap">
       <div class="head-row">
         <div>
-          <p class="label">Selected work</p>
-          <h2>Projects</h2>
+          <p class="label">{workText.label}</p>
+          <h2 set:html={honey(workText.heading)} />
         </div>
-        <a href="/work/">All projects →</a>
+        <a href="/work/">{workText.link}</a>
       </div>
       <div class="work-grid">
         {work.map((w) => (
@@ -84,14 +86,11 @@ const medium = socials.find((s) => s.label === 'Medium')!;
   <section class="section">
     <div class="wrap split">
       <div>
-        <p class="label">How I work</p>
-        <h2>From a fuzzy idea to an app in people's hands</h2>
+        <p class="label">{process.label}</p>
+        <h2 set:html={honey(process.heading)} />
       </div>
       <ol class="steps">
-        <li><strong>Understand.</strong> We talk about the problem, the users and the constraints, often before anyone mentions a framework.</li>
-        <li><strong>Lay the foundations.</strong> Architecture, a clickable prototype and a plan you can follow, with honest estimates.</li>
-        <li><strong>Build in small steps.</strong> Regular builds on your phone, so you see progress every week, not only at the end.</li>
-        <li><strong>Ship and support.</strong> Store releases, documentation and the updates afterwards.</li>
+        {process.steps.map((s: any) => <li><strong>{s.title}</strong> {s.text}</li>)}
       </ol>
     </div>
   </section>
@@ -99,23 +98,23 @@ const medium = socials.find((s) => s.label === 'Medium')!;
   <!-- Teaching -->
   <section id="teaching" class="section section--alt">
     <div class="wrap">
-      <p class="label">Teaching &amp; talks</p>
-      <h2>I teach what I build</h2>
-      <p class="section-lede">I teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I can run hands-on workshops for your team, lab or community.</p>
+      <p class="label">{teaching.label}</p>
+      <h2 set:html={honey(teaching.heading)} />
+      <p class="section-lede">{teaching.lede}</p>
       <div class="teach">
         <div class="workshops">
-          {workshops.map((w) => (
+          {teaching.workshops.map((w: any) => (
             <article class="workshop">
               <h3>{w.title}</h3>
-              <p>{w.body}</p>
+              <p>{w.text}</p>
             </article>
           ))}
-          <a class="btn btn--ghost" href="/contact/">Plan a workshop</a>
+          <a class="btn btn--ghost" href="/contact/">{teaching.button}</a>
         </div>
         <div>
-          <h3 class="talks-head">Where I've spoken</h3>
+          <h3 class="talks-head">{teaching.talksHeading}</h3>
           <ul class="talks">
-            {talks.map((t) => (
+            {teaching.talks.map((t: any) => (
               <li>
                 <span class="talk-event">{t.url ? <a href={t.url}>{t.event}</a> : t.event}</span>
                 {t.title && <span class="talk-title">{t.title}</span>}
@@ -128,12 +127,12 @@ const medium = socials.find((s) => s.label === 'Medium')!;
     </div>
   </section>
 
-  {testimonials.length > 0 && (
+  {testimonials.quotes?.length > 0 && (
     <section class="section section--alt">
       <div class="wrap">
-        <p class="label">Kind words</p>
+        <p class="label">{testimonials.label}</p>
         <div class="quotes">
-          {testimonials.map((t) => (
+          {testimonials.quotes.map((t: any) => (
             <figure>
               <blockquote>“{t.quote}”</blockquote>
               <figcaption><strong>{t.name}</strong>, {t.role}</figcaption>
@@ -149,14 +148,14 @@ const medium = socials.find((s) => s.label === 'Medium')!;
     <div class="wrap">
       <div class="head-row">
         <div>
-          <p class="label">Writing</p>
-          <h2>I explain what I build</h2>
+          <p class="label">{writing.label}</p>
+          <h2 set:html={honey(writing.heading)} />
         </div>
-        <a href={medium.url}>More on Medium →</a>
+        <a href={medium.url}>{writing.link}</a>
       </div>
       <ul class="posts">
-        {writing.map((p) => (
-          <li><a href={p.url}><span class="post-title">{p.title}</span><span class="post-blurb">{p.blurb}</span></a></li>
+        {writing.posts.map((p: any) => (
+          <li><a href={p.url}><span class="post-title">{p.title}</span><span class="post-blurb">{p.text}</span></a></li>
         ))}
       </ul>
     </div>
@@ -165,9 +164,9 @@ const medium = socials.find((s) => s.label === 'Medium')!;
   <!-- CTA -->
   <section class="stone cta">
     <div class="wrap cta-inner">
-      <h2>Have a project in mind?</h2>
-      <p>An app, a tool for your lab, or a device that needs to talk to a phone. Tell me about it, and I'll get back to you within two working days.</p>
-      <a class="btn btn--primary" href="/contact/">Start a conversation →</a>
+      <h2 set:html={honey(cta.heading)} />
+      <p>{cta.text}</p>
+      <a class="btn btn--primary" href="/contact/">{cta.button}</a>
     </div>
   </section>
 </Base>
@@ -182,8 +181,8 @@ const medium = socials.find((s) => s.label === 'Medium')!;
   }
   .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
   .hero h1 { max-width: 14ch; font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -0.02em; line-height: 1.05; }
-  .honey-label, .honey { color: var(--accent-text); }
-  .sweet { color: var(--accent-text); font-weight: 400; }
+  .honey-label, section :global(.honey) { color: var(--accent-text); }
+  section :global(.sweet) { color: var(--accent-text); font-weight: 400; }
   .lede { font-size: clamp(1.15rem, 1.8vw, 1.3rem); color: var(--muted); max-width: 38rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .hero-mark img { width: clamp(180px, 20vw, 260px); }

@@ -1,0 +1,134 @@
+---
+# The home page. Edit the text below freely; the layout lives in src/pages/index.astro.
+# Sections are listed in the order they appear on the page.
+# In headings, *stars* mark words shown in honey colour.
+# Text with a colon (:) or starting with a quote must stay inside "double quotes".
+
+# The description search engines and link previews show.
+description: "Danielle Honigstein (PhD) is a freelance developer for mobile apps, research software, and apps that work with sensors and hardware. A physicist who writes production code."
+
+# ── Top of the page ──
+hero:
+  label: "Danielle Honigstein, PhD · Freelance developer"
+  heading: "*The art* and architecture *of code*"
+  lede: "Mobile apps, research software, and integrated hardware–software systems, designed with care and built to last. A physicist, a programmer and a creative thinker, I'm at my best where science, technology and people come together."
+  primaryButton: Start a project
+  secondaryButton: See the work
+
+# ── The four boxes under the top section ──
+highlights:
+  - title: PhD
+    text: Applied physics
+  - title: Lecturer
+    text: Courses, workshops & conference talks
+  - title: Android & iOS
+    text: Apps shipped to the stores
+  - title: Hardware
+    text: Bluetooth, Arduino, firmware
+
+# ── What I do ──
+services:
+  label: What I do
+  heading: "Software built like stone, *finished like honey.*"
+  items:
+    - title: Mobile apps
+      text: Cross-platform apps in Flutter, plus native Android and iOS when the project calls for it. From the first prototype to the app stores, and the updates after.
+      stack: [Flutter, Dart, Android / Java, Swift]
+    - title: Software for research
+      text: Data-collection apps, experiment control and analysis tools for labs. I have a PhD in applied physics, so I speak the language of the scientists who use the software.
+      stack: [Python, Matlab, LabVIEW, Study apps]
+    - title: Devices & hardware
+      text: Apps that talk to sensors and custom hardware over Bluetooth, and the firmware on the other side. Including tests that run without the device on the desk.
+      stack: [Bluetooth LE, Arduino, Embedded C]
+    - title: Interactive & visual
+      text: Games, animation and generative visuals for when software needs to feel good, not just work.
+      stack: [Unity, Processing, p5.js, Flutter animation]
+
+# ── Projects (the cards themselves come from src/content/work/) ──
+work:
+  label: Selected work
+  heading: Projects
+  link: All projects →
+
+# ── How I work ──
+process:
+  label: How I work
+  heading: From a fuzzy idea to an app in people's hands
+  steps:
+    - title: Understand.
+      text: We talk about the problem, the users and the constraints, often before anyone mentions a framework.
+    - title: Lay the foundations.
+      text: Architecture, a clickable prototype and a plan you can follow, with honest estimates.
+    - title: Build in small steps.
+      text: Regular builds on your phone, so you see progress every week, not only at the end.
+    - title: Ship and support.
+      text: Store releases, documentation and the updates afterwards.
+
+# ── Teaching & talks ──
+teaching:
+  label: Teaching & talks
+  heading: I teach what I build
+  lede: I teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I can run hands-on workshops for your team, lab or community.
+  workshops:
+    - title: Git for teams and labs
+      text: 'From "final_v3_really_final" to branches, pull requests and a shared history everyone trusts. Hands-on, at the level of the room.'
+    - title: Introduction to lab automation
+      text: "Based on the introductory course I teach as an external lecturer: controlling instruments, collecting data automatically, and saving researchers hours every week."
+    - title: Arduino for scientists and makers
+      text: Sensors, motors and a microcontroller on the desk. Build a small working measurement setup in a day, no electronics background needed.
+  button: Plan a workshop
+  talksHeading: Where I've spoken
+  # TODO(Danielle): add talk titles and links (recordings, slides) where you have them.
+  talks:
+    - event: Medium Day
+      year: "2026"
+      title: ""
+      url: ""
+    - event: Medium Day
+      year: "2025"
+      title: ""
+      url: ""
+    - event: Intro to lab automation
+      year: Ongoing
+      title: Course, as an external lecturer
+      url: ""
+    - event: Flutter community
+      year: ""
+      title: ""
+      url: ""
+    - event: Tech meetups
+      year: ""
+      title: Various talks
+      url: ""
+
+# ── Kind words (hidden while the list is empty) ──
+# Add real quotes here, with permission. Example:
+#   - quote: "Danielle turned our idea into an app our users love."
+#     name: Jane Doe
+#     role: CTO, Example Ltd
+testimonials:
+  label: Kind words
+  quotes: []
+
+# ── Writing ──
+writing:
+  label: Writing
+  heading: I explain what I build
+  link: More on Medium →
+  posts:
+    - title: Mocking Bluetooth in Flutter
+      text: Testing a Bluetooth app without the device.
+      url: https://danielle-honig.com/flutter/2023/10/13/mocking-bluetooth-in-flutter-updated.html
+    - title: Animating widgets in Flutter grids
+      text: A three-part series on grid animations.
+      url: https://danielle-honig.com/flutter/2023/09/29/animating-widgets-in-flutter-grids-I.html
+    - title: Testing GPS in Flutter
+      text: Simulating location for reliable tests.
+      url: https://danielle-honig.com/flutter/2024/02/02/test-gps-flutter.html
+
+# ── The dark band at the bottom ──
+cta:
+  heading: Have a project in mind?
+  text: An app, a tool for your lab, or a device that needs to talk to a phone. Tell me about it, and I'll get back to you within two working days.
+  button: Start a conversation →
+---
