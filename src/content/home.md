@@ -38,7 +38,7 @@ services:
       text: Data acquisition apps, experiment control and analysis tools for labs. I speak the language of the scientists who will use the software, so we can plan together.
       stack: [Python, Matlab, LabVIEW, Study apps]
     - title: Devices & hardware
-      text: Apps that talk to sensors and custom hardware over Bluetooth, wifi and more. Firmware for custom devices. Mocks for all the hardware. 
+      text: Apps that talk to sensors and custom hardware over Bluetooth, wifi and more. Firmware for custom devices. Mocks for all the hardware, so apps can be tested without them. 
       stack: [Bluetooth LE, Arduino, Embedded C]
     - title: Interactive & visual
       text: Games, animation and generative visuals for when software needs to feel good, not just work.
@@ -60,7 +60,7 @@ process:
     - title: Lay the foundations.
       text: Architecture, a clickable prototype and a plan you can follow, with honest estimates.
     - title: Build in small steps.
-      text: Regular builds, so you see progress every week, not only at the end. fast feedback.
+      text: Regular builds, so you see progress every week, not only at the end. Fast feedback.
     - title: Ship and support.
       text: Store releases, documentation and the updates afterwards. 
     - title: Hand over.
@@ -70,15 +70,18 @@ process:
 teaching:
   label: Teaching & talks
   heading: I teach what I build
-  lede: I teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I can run hands-on workshops for your team, lab or community.
-  workshops:
-    - title: Git for teams and labs
+  lede: I teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I give talks and run hands-on workshops for your team, lab or community.
+  # Each card has a kind (shown above the title): Workshop or Talk.
+  offers:
+    - kind: Workshop
+      title: Git for teams and labs
       text: 'From "final_v3_really_final" to branches, pull requests and a shared history everyone trusts. Hands-on, at the level of the room.'
-    - title: Introduction to lab automation
-      text: "Based on the introductory course I teach as an external lecturer: controlling instruments, collecting data automatically, and saving researchers hours every week."
-    - title: Arduino for scientists and makers
-      text: Sensors, motors and a microcontroller on the desk. Build a small working measurement setup in a day, no electronics background needed.
-  button: Plan a workshop
+    - kind: Talk
+      title: Introduction to lab automation
+      text: "Based on the introductory course I co-teach as an external lecturer. AI can do wonders, but you need to know what to ask and what exists: controlling instruments, collecting data automatically, synchronisation and latency."
+  # A line under the cards, for topics you can prepare on request.
+  more: Other topics on request, such as a first Arduino workshop. Kits need a few weeks to order.
+  button: Book a talk or workshop
   talksHeading: Where I've spoken
   # TODO(Danielle): add talk titles and links (recordings, slides) where you have them.
   talks:

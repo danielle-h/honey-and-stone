@@ -8,7 +8,7 @@ Font exception: the site sets its text in **Literata** (npm `@fontsource-variabl
 
 - Case studies: one Markdown file per project in `src/content/work/` (schema in `src/content.config.ts`).
 - About page text and side boxes: `src/content/about.md` (layout in `src/pages/about.astro`).
-- Home page text (hero, highlights, services, workshops, talks, posts, testimonials): `src/content/home.md` (layout in `src/pages/index.astro`). In its headings, `*stars*` mark honey-coloured words.
+- Home page text (hero, highlights, services, workshops and talks, posts, testimonials): `src/content/home.md` (layout in `src/pages/index.astro`). In its headings, `*stars*` mark honey-coloured words.
 - Site name, socials, form key and the default description: `src/data/site.ts`.
 - Styles: `src/styles/global.css` (brand tokens + theme roles, light and dark).
 - The personal site (danielle-honig.com) is a separate repo: `../danielle-h.github.io`.

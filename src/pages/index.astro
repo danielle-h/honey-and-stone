@@ -103,12 +103,14 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
       <p class="section-lede">{teaching.lede}</p>
       <div class="teach">
         <div class="workshops">
-          {teaching.workshops.map((w: any) => (
+          {teaching.offers.map((w: any) => (
             <article class="workshop">
+              {w.kind && <p class="kind">{w.kind}</p>}
               <h3>{w.title}</h3>
               <p>{w.text}</p>
             </article>
           ))}
+          {teaching.more && <p class="more">{teaching.more}</p>}
           <a class="btn btn--ghost" href="/contact/">{teaching.button}</a>
         </div>
         <div>
@@ -216,6 +218,8 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
   .workshop { background: var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: 1.4rem 1.5rem; width: 100%; }
   .workshop h3 { margin-bottom: 0.35em; }
   .workshop p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+  .workshop .kind { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-text); margin-bottom: 0.4rem; }
+  .more { color: var(--muted); margin: 0.25rem 0 0.5rem; }
   .talks-head { font-size: 1.1rem; }
   .talks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .talks li { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
