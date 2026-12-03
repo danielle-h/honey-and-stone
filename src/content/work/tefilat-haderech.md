@@ -1,6 +1,6 @@
 ---
 title: Auto Tefilat HaDerech
-client: Honey & Stone (own product)
+client: Own product
 role: Design, development and publishing
 years: "2023–today"
 summary: An app that reads the traveller's prayer aloud at the right moment, so drivers never have to stop the car to say it.
