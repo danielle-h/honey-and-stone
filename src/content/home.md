@@ -5,7 +5,7 @@
 # Text with a colon (:) or starting with a quote must stay inside "double quotes".
 
 # The description search engines and link previews show.
-description: "Danielle Honigstein (PhD) is a freelance developer for mobile apps, research software, and apps that work with sensors and hardware. A physicist who writes production code."
+description: "Danielle Honigstein is a physicist and freelance developer who builds intuitive, reliable mobile apps, research software and hardware-connected systems."
 
 # ── Top of the page ──
 hero:
@@ -38,7 +38,7 @@ services:
       text: Data acquisition apps, experiment control and analysis tools for labs. I speak the language of the scientists who will use the software, so we can plan together.
       stack: [Python, Matlab, LabVIEW, Study apps]
     - title: Devices & hardware
-      text: Apps that talk to sensors and custom hardware over Bluetooth, wifi and more. Firmware for custom devices. Mocks for all the hardware, so apps can be tested without them. 
+      text: Apps that talk to sensors and custom hardware over Bluetooth, Wi-Fi and more. Firmware for custom devices. Mocks for all the hardware, so apps can be tested without them.
       stack: [Bluetooth LE, Arduino, Embedded C]
     - title: Interactive & visual
       text: Games, animation and generative visuals for when software needs to feel good, not just work.
@@ -62,7 +62,7 @@ process:
     - title: Build in small steps.
       text: Regular builds, so you see progress every week, not only at the end. Fast feedback.
     - title: Ship and support.
-      text: Store releases, documentation and the updates afterwards. 
+      text: Store releases, documentation and the updates afterwards.
     - title: Hand over.
       text: I show you or your team how the code works and how to maintain or change it, so you're never stuck waiting for me.
 
@@ -70,7 +70,7 @@ process:
 teaching:
   label: Teaching & talks
   heading: I teach what I build
-  lede: I teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I give talks and run hands-on workshops for your team, lab or community.
+  lede: I co-teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I give talks and run hands-on workshops for your team, lab or community.
   # Each card has a kind (shown above the title): Workshop or Talk.
   offers:
     - kind: Workshop
@@ -83,27 +83,27 @@ teaching:
   more: Other topics on request, such as a first Arduino workshop. Kits need a few weeks to order.
   button: Book a talk or workshop
   talksHeading: Where I've spoken
-  # TODO(Danielle): add talk titles and links (recordings, slides) where you have them.
+  # Newest first. Links can be recordings, slides or a write-up.
   talks:
     - event: Medium Day
       year: "2026"
-      title: ""
-      url: ""
+      title: "From idea to Flutter mobile mockup in 2 hours using AI tools"
+      url: "https://youtu.be/ACSaXpU-0JA?si=qmWLCdHulGPB2jBm"
+    - event: Flutter community
+      year: "2026"
+      title: "Stakeholder-ready prototypes, fast"
+      url: "https://www.youtube.com/live/7iB8U8nKyDI?si=-XjF2HUBjSIp2mcl"
+    - event: Mobile Meetup
+      year: "2026"
+      title: "Pray. Prompt. Submit."
+      url: "https://youtu.be/pJwubYKT7kk?si=CqEYr-JcPNlCPapE&t=2774"
     - event: Medium Day
       year: "2025"
-      title: ""
-      url: ""
+      title: "Write about your code workshop"
+      url: "https://danielle-h.medium.com/how-to-write-about-your-code-2214ae46f2c2"
     - event: Intro to lab automation
       year: Ongoing
       title: Course, as an external lecturer
-      url: ""
-    - event: Flutter community
-      year: ""
-      title: ""
-      url: ""
-    - event: Tech meetups
-      year: ""
-      title: Various talks
       url: ""
 
 # ── Kind words (hidden while the list is empty) ──
@@ -134,6 +134,6 @@ writing:
 # ── The dark band at the bottom ──
 cta:
   heading: Have a project in mind?
-  text: An app, a tool for your lab, or a device that needs to talk to a phone. Tell me about it, and I'll get back to you within two working days.
+  text: An app, a tool for your lab, or a device that needs to talk to a phone. Tell me about it, and let's build it together.
   button: Start a conversation →
 ---

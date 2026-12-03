@@ -40,7 +40,7 @@ I knew I wanted to be a physicist from the age of eight, so I studied physics an
 
 I worked as a physicist and programmer, then programmed for physicists, and later spent several years programming for neurobiologists at the Olfaction Lab of the Weizmann Institute of Science. There I built web sites, integrated systems, and mobile apps. Most recently, I headed the development of the [SMELLiT](/work/smellit/) research app.
 
-I still teach an introductory course on lab automation at the Weizmann Institute as an external lecturer, and I taught computer science in high school for four years.
+I still co-teach an introductory course on lab automation at the Weizmann Institute as an external lecturer, and I taught computer science in high school for four years.
 
 I've also built mobile apps for [Sniff Logic](/work/sniff-logic/), a startup that turns nasal airflow into communication, and I publish apps and games of my own.
 

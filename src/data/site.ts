@@ -5,7 +5,7 @@ export const site = {
   owner: 'Danielle Honigstein',
   tagline: 'The art and architecture of code',
   description:
-    'Danielle Honigstein (PhD) is a freelance developer for mobile apps, research software, and apps that work with sensors and hardware. A physicist who writes production code.',
+    'Danielle Honigstein is a physicist and freelance developer who builds intuitive, reliable mobile apps, research software and hardware-connected systems.',
   url: 'https://honey-and-stone.com',
   personalSite: 'https://danielle-honig.com',
   // Web3Forms key from the contact form on danielle-honig.com. Submissions arrive by email.
