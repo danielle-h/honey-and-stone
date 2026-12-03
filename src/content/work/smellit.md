@@ -1,7 +1,7 @@
 ---
 title: SMELLiT
 client: "Past role: Weizmann Institute of Science, Olfaction Lab"
-role: Project lead and co-developer (first versions)
+role: "Development lead: architecture, backend and app logic"
 years: "2024–2026"
 summary: A research app that asks people what they smell in daily life, several times a day, and turns the answers into data for olfaction science.
 stack: [Flutter, Dart, Appwrite, Android, iOS]
@@ -10,8 +10,6 @@ links:
   - label: The project today (d2smell.org)
     url: https://d2smell.org/smellit/
 ---
-<!-- TODO(Danielle): fill in the years. Replace the bracketed notes below with real details. -->
-
 ## The challenge
 
 Scientists know very little about what people actually smell in their everyday lives. The Olfaction Lab at the Weizmann Institute wanted to collect that data at scale: real smells, in real places, reported in the moment, not remembered later in a lab.
@@ -20,11 +18,28 @@ That needs a phone app people will keep answering for days, that schedules promp
 
 ## What I did
 
-While I worked at the lab, I headed the project and co-wrote the app through its first releases.
+SMELLiT is part of the d2smell project, and I was on it from the beginning. I headed the development and planned the architecture, in layers. A colleague built most of the user interface; I built everything underneath it.
 
-- [What you built: the notification schedule, the questionnaire engine, photo capture, data upload…]
-- [Technical decisions you are proud of]
-- [How you worked with the scientists: turning a study protocol into an app]
+**Architecture and backend**
+
+- Compared Backend-as-a-Service options, chose Appwrite, and set it up and ran it.
+- Designed the database.
+- Wrote the layer between the app and Appwrite, including data handling and sync between the phone and the cloud.
+
+**The logic of a study**
+
+- A random notification engine that prompts participants at unpredictable times, within the rules of the study.
+- Precise notification timing on both iPhone and Android, which handle background scheduling very differently.
+- The rest of the business logic: what to ask, when, and what happens to the answers.
+
+**Working with the scientists**
+
+- Worked closely with the scientists in the project, in Israel and abroad, to decide what the app should include.
+- Privacy by design: for example, whether to store precise or approximate location, and what is processed on the phone versus saved in the cloud. A colleague handled most of the legal side.
+
+**Support**
+
+- Error handling, and debugging participants' problems for customer support.
 
 ## Since then
 
