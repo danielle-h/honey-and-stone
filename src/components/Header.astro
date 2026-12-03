@@ -2,7 +2,7 @@
 const nav = [
   { href: '/#services', label: 'Services' },
   { href: '/work/', label: 'Work' },
-  { href: '/#teaching', label: 'Teaching' },
+  { href: '/#teaching', label: 'Lecturing' },
   { href: '/about/', label: 'About' },
 ];
 const path = Astro.url.pathname;
@@ -122,7 +122,7 @@ const path = Astro.url.pathname;
 
   @media (max-width: 640px) {
     .brand img { height: 28px; }
-    /* Phones: keep Work, the theme toggle and Contact. Services, Teaching and About are in the footer. */
+    /* Phones: keep Work, the theme toggle and Contact. Services, Lecturing and About are in the footer. */
     li:nth-child(1), li:nth-child(3), li:nth-child(4) { display: none; }
     ul { gap: 0.75rem; }
     .theme-toggle { width: 40px; height: 40px; }
