@@ -38,7 +38,7 @@ services:
       text: Data-collection apps, experiment control and analysis tools for labs. I have a PhD in applied physics, so I speak the language of the scientists who use the software.
       stack: [Python, Matlab, LabVIEW, Study apps]
     - title: Devices & hardware
-      text: Apps that talk to sensors and custom hardware over Bluetooth, and the firmware on the other side. Including tests that run without the device on the desk.
+      text: Apps that talk to sensors and custom hardware over Bluetooth, and the firmware on the other side, with a mock device so the app can be tested without the hardware.
       stack: [Bluetooth LE, Arduino, Embedded C]
     - title: Interactive & visual
       text: Games, animation and generative visuals for when software needs to feel good, not just work.
