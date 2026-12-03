@@ -18,7 +18,7 @@ That needs a phone app people will keep answering for days, that schedules promp
 
 ## What I did
 
-SMELLiT is part of the d2smell project, and I was on it from the beginning. I headed the development and planned the architecture, in layers. A colleague built most of the user interface; I built everything underneath it.
+SMELLiT is part of the d2smell project. I headed the development and planned the architecture, in layers. A colleague built most of the user interface; I built everything underneath it.
 
 **Architecture and backend**
 
@@ -35,7 +35,7 @@ SMELLiT is part of the d2smell project, and I was on it from the beginning. I he
 **Working with the scientists**
 
 - Worked closely with the scientists in the project, in Israel and abroad, to decide what the app should include.
-- Privacy by design: for example, whether to store precise or approximate location, and what is processed on the phone versus saved in the cloud. A colleague handled most of the legal side.
+- Privacy by design: for example, whether to store precise or approximate location, and what is processed on the phone versus saved in the cloud. 
 
 **Support**
 
@@ -43,4 +43,4 @@ SMELLiT is part of the d2smell project, and I was on it from the beginning. I he
 
 ## Since then
 
-SMELLiT has grown a lot since I left the project, and it is now run by the lab's team as part of the d2smell ERC Synergy project. Today it runs studies on Android and iOS in 14 languages. I'm proud that the foundations held up.
+SMELLiT has grown a lot since I left the project, and it is now run by the lab's team. Today it runs studies on Android and iOS in 14 languages. 
