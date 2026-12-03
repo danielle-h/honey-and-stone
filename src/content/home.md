@@ -35,10 +35,10 @@ services:
       text: Cross-platform apps in Flutter, plus native Android and iOS when the project calls for it. From the first prototype to the app stores, and the updates after.
       stack: [Flutter, Dart, Android / Java, Swift]
     - title: Software for research
-      text: Data-collection apps, experiment control and analysis tools for labs. I have a PhD in applied physics, so I speak the language of the scientists who use the software.
+      text: Data acquisition apps, experiment control and analysis tools for labs. I speak the language of the scientists who will use the software, so we can plan together.
       stack: [Python, Matlab, LabVIEW, Study apps]
     - title: Devices & hardware
-      text: Apps that talk to sensors and custom hardware over Bluetooth, and the firmware on the other side, with a mock device so the app can be tested without the hardware.
+      text: Apps that talk to sensors and custom hardware over Bluetooth, wifi and more. Firmware for custom devices. Mocks for all the hardware. 
       stack: [Bluetooth LE, Arduino, Embedded C]
     - title: Interactive & visual
       text: Games, animation and generative visuals for when software needs to feel good, not just work.
@@ -60,9 +60,11 @@ process:
     - title: Lay the foundations.
       text: Architecture, a clickable prototype and a plan you can follow, with honest estimates.
     - title: Build in small steps.
-      text: Regular builds on your phone, so you see progress every week, not only at the end.
+      text: Regular builds, so you see progress every week, not only at the end. fast feedback.
     - title: Ship and support.
-      text: Store releases, documentation and the updates afterwards.
+      text: Store releases, documentation and the updates afterwards. 
+    - title: Hand over.
+      text: I show you or your team how the code works and how to maintain or change it, so you're never stuck waiting for me.
 
 # ── Teaching & talks ──
 teaching:
