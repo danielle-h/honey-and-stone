@@ -2,15 +2,15 @@
 title: SMELLiT
 client: "Past role: Weizmann Institute of Science, Olfaction Lab"
 role: Project lead and co-developer (first versions)
-years: "20__–20__"
+years: "2024–2026"
 summary: A research app that asks people what they smell in daily life, several times a day, and turns the answers into data for olfaction science.
-stack: [Flutter, Dart, Android, iOS]
+stack: [Flutter, Dart, Appwrite, Android, iOS]
 order: 1
 links:
   - label: The project today (d2smell.org)
     url: https://d2smell.org/smellit/
 ---
-<!-- TODO(Danielle): fill in the years and check the stack. Replace the bracketed notes below with real details. -->
+<!-- TODO(Danielle): fill in the years. Replace the bracketed notes below with real details. -->
 
 ## The challenge
 
