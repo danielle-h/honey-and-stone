@@ -3,8 +3,8 @@ title: SMELLiT
 client: "Past role: Weizmann Institute of Science, Olfaction Lab"
 role: "Development lead: architecture, backend and app logic"
 years: "2024–2026"
-summary: A research app that asks people what they smell in daily life, several times a day, and turns the answers into data for olfaction science.
-stack: [Flutter, Dart, Appwrite, Android, iOS]
+summary: A research app that asks people what they smell in daily life, several times a day, and turns the answers into data for olfaction science. About 2,000 users in more than 10 countries.
+stack: [Flutter, Dart, Appwrite, Push notifications, Android, iOS]
 order: 1
 links:
   - label: The project today (d2smell.org)
@@ -18,13 +18,14 @@ That needs a phone app people will keep answering for days, that prompts them at
 
 ## What I did
 
-SMELLiT is part of the d2smell project. We were two developers and a graphic designer. I headed the development and planned the architecture, in layers. My colleague built most of the user interface; I built everything underneath it. The app was multilingual from the start.
+SMELLiT is part of the d2smell project. We were two developers and a graphic designer. I headed the development and planned the architecture, in layers. My colleague built most of the user interface; I built everything underneath it. 
 
 **Architecture and backend**
 
 - Compared Backend-as-a-Service options, chose Appwrite, and set it up and ran it.
 - Designed the database.
 - Wrote the layer between the app and Appwrite: data handling, and sending the answers to the cloud.
+- Multilingual support.
 
 **The logic of a study**
 
