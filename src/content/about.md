@@ -2,7 +2,7 @@
 # The About page. Edit the text below freely; the layout lives in src/pages/about.astro.
 
 # Page title (browser tab) and the description search engines show.
-description: "Danielle Honigstein: physicist, programmer and teacher, building software for science, devices and people."
+description: "Danielle Honigstein: physicist, programmer and lecturer, building software for science, devices and people."
 
 # The big heading and the larger intro line under it.
 heading: "Hi, I'm Danielle."
