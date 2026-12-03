@@ -17,14 +17,14 @@ hero:
 
 # ── The four boxes under the top section ──
 highlights:
-  - title: PhD
-    text: Applied physics
-  - title: Lecturer
-    text: Courses, workshops & conference talks
   - title: Android & iOS
     text: Apps shipped to the stores
   - title: Hardware
     text: Bluetooth, Arduino, firmware
+  - title: Lecturer
+    text: Courses, workshops & conference talks
+  - title: Physicist
+    text: PhD in applied physics
 
 # ── What I do ──
 services:
