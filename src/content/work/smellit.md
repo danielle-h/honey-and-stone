@@ -14,32 +14,36 @@ links:
 
 Scientists know very little about what people actually smell in their everyday lives. The Olfaction Lab at the Weizmann Institute wanted to collect that data at scale: real smells, in real places, reported in the moment, not remembered later in a lab.
 
-That needs a phone app people will keep answering for days, that schedules prompts at random times, works offline, and produces clean data a research team can trust.
+That needs a phone app people will keep answering for days, that prompts them at random times, works in their own language, and produces clean data a research team can trust.
 
 ## What I did
 
-SMELLiT is part of the d2smell project. I headed the development and planned the architecture, in layers. A colleague built most of the user interface; I built everything underneath it.
+SMELLiT is part of the d2smell project. We were two developers and a graphic designer. I headed the development and planned the architecture, in layers. My colleague built most of the user interface; I built everything underneath it. The app was multilingual from the start.
 
 **Architecture and backend**
 
 - Compared Backend-as-a-Service options, chose Appwrite, and set it up and ran it.
 - Designed the database.
-- Wrote the layer between the app and Appwrite, including data handling and sync between the phone and the cloud.
+- Wrote the layer between the app and Appwrite: data handling, and sending the answers to the cloud.
 
 **The logic of a study**
 
 - A random notification engine that prompts participants at unpredictable times, within the rules of the study.
-- Precise notification timing on both iPhone and Android, which handle background scheduling very differently.
+- Precise notification timing on both Android and iPhone. On iOS, after trying several packages for scheduling on the phone, I moved the scheduling to the backend and sent push notifications from there.
 - The rest of the business logic: what to ask, when, and what happens to the answers.
 
 **Working with the scientists**
 
 - Worked closely with the scientists in the project, in Israel and abroad, to decide what the app should include.
-- Privacy by design: for example, whether to store precise or approximate location, and what is processed on the phone versus saved in the cloud. 
+- Privacy by design: for example, whether to store precise or approximate location, and what is processed on the phone versus saved in the cloud.
 
 **Support**
 
 - Error handling, and debugging participants' problems for customer support.
+
+## Result
+
+By the time I left, SMELLiT had reached about 2,000 users in more than 10 countries.
 
 ## Since then
 
