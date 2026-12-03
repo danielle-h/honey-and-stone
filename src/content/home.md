@@ -68,7 +68,7 @@ process:
 
 # ── Teaching & talks ──
 teaching:
-  label: Teaching & talks
+  label: Lectures & workshops
   heading: I teach what I build
   lede: I co-teach an introductory course on lab automation as an external lecturer, taught computer science in high school, and speak at conferences and meetups. I give talks and run hands-on workshops for your team, lab or community.
   # Each card has a kind (shown above the title): Workshop or Talk.

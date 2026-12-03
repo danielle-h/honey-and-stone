@@ -16,7 +16,7 @@ export const site = {
 export const socials = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/danielle-honigstein-a502bb27/' },
   { label: 'GitHub', url: 'https://github.com/danielle-h/' },
-  { label: 'Medium', url: 'https://dsavir-h.medium.com/' },
+  { label: 'Medium', url: 'https://danielle-h.medium.com/' },
   { label: 'GitLab', url: 'https://gitlab.com/dsavir' },
 ];
 
