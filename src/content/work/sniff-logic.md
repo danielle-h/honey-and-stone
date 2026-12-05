@@ -1,9 +1,9 @@
 ---
 title: Sniff Logic
 client: Sniff Logic
-role: Mobile developer
-years: "20__–20__"
-summary: Apps for a startup whose devices turn nasal airflow into information. One helps people with severe disabilities communicate; the other measures breathing in the lab.
+role: "Co-inventor; lead mobile developer"
+years: "20__–today"
+summary: Mobile apps for devices that turn nasal airflow into information, from a startup whose technology I co-invented. One app helps people with severe disabilities communicate; the other measures breathing in the lab.
 stack: [Flutter, Bluetooth LE, Android, iOS]
 order: 2
 links:
@@ -14,7 +14,7 @@ links:
   - label: Sniff Logic
     url: https://www.snifflogic.com/
 ---
-<!-- TODO(Danielle): years, role, stack, and the bracketed notes under "What I did". -->
+<!-- TODO(Danielle): the start year, and app screenshots (put them in public/work/ and add image: to the top). -->
 
 ## The challenge
 
@@ -30,11 +30,14 @@ Each group needs its own app: one simple enough for someone who can only communi
 - **SniffConnect**, for communication, with three tools: SniffReply (choose between two answers, such as a spoken "Yes" and "No"), SniffPick (pick a message) and SniffWrite (type with a keyboard controlled by sniffs).
 - **SniffScience Mobile**, for the lab: view the airflow trace live, save each session with a participant ID, and share the data for analysis.
 
-Both are on Android and iPhone and connect wirelessly to the Sniff Controller Air.
+Both are built for Android and iPhone and connect wirelessly to the Sniff Controller Air.
 
 ## What I did
 
-- [Which of the apps you built, and for which platforms]
-- [Talking to the device: Bluetooth, real-time data, detecting sniffs]
-- [Making it usable for people with severe disabilities]
-- [Testing without hardware: see my post on mocking Bluetooth in Flutter]
+I'm one of the co-inventors of the technology behind Sniff Logic, and I've been the main mobile developer from the beginning. I built all of the company's mobile apps.
+
+- **One app between a device and very different people.** The aim was an intuitive, useful app that connects the device to each of its users, from someone who can only communicate by breathing to a researcher who needs precise data.
+- **Talking to the device.** The apps connect to the Sniff Controller Air over Bluetooth LE.
+- **Working in parallel with the firmware.** The firmware engineer and I agreed on the API together, then each of us built our own side. We both test against mocks, so neither of us has to wait for the other or for the hardware. I wrote about this in [Mocking Bluetooth in Flutter](https://danielle-honig.com/flutter/2023/10/13/mocking-bluetooth-in-flutter-updated.html).
+
+I'm still involved, and the apps keep developing with the devices.
