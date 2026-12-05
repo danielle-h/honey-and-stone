@@ -118,7 +118,7 @@ testimonials:
 # ── Writing & videos ──
 writing:
   label: Writing & videos
-  heading: I explain what I build
+  heading: How I built it
   # The links at the top right. "site" is one of the names in src/data/site.ts (socials).
   links:
     - site: Medium
