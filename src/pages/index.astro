@@ -70,7 +70,7 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
           <p class="label">{workText.label}</p>
           <h2 set:html={honey(workText.heading)} />
         </div>
-        <a href="/work/">{workText.link}</a>
+        {workText.link && <a href="/work/">{workText.link}</a>}
       </div>
       <div class="work-grid">
         {work.map((w) => (

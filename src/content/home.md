@@ -48,7 +48,8 @@ services:
 work:
   label: Selected work
   heading: Projects
-  link: All projects →
+  # A link to the Work page, shown when there are more projects there than here. Example: link: All projects →
+  link: ""
 
 # ── How I work ──
 process:
