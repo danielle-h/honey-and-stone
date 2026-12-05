@@ -31,9 +31,9 @@ services:
   label: What I do
   heading: "Software built like stone, *finished like honey.*"
   items:
-    - title: Mobile apps
-      text: Cross-platform apps in Flutter, plus native Android and iOS when the project calls for it. From the first prototype to the app stores, and the updates after.
-      stack: [Flutter, Dart, Android / Java, Swift]
+    - title: Apps and websites
+      text: Cross-platform apps in Flutter for Android, iOS, desktop and the web, plus native code when the project calls for it. Websites and web apps too, with a backend on Appwrite or Firebase. From the first prototype to release, and the updates after.
+      stack: [Flutter, Dart, Android / iOS, Desktop & web, Appwrite, Firebase]
     - title: Software for research
       text: Data acquisition apps, experiment control and analysis tools for labs. I speak the language of the scientists who will use the software, so we can plan together.
       stack: [Python, Matlab, LabVIEW, Study apps]
