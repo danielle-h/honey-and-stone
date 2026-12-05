@@ -115,21 +115,38 @@ testimonials:
   label: Kind words
   quotes: []
 
-# ── Writing ──
+# ── Writing & videos ──
 writing:
-  label: Writing
+  label: Writing & videos
   heading: I explain what I build
-  link: More on Medium →
+  # The links at the top right. "site" is one of the names in src/data/site.ts (socials).
+  links:
+    - site: Medium
+      text: Medium →
+    - site: YouTube
+      text: YouTube →
+  # Newest first. "kind" is the small label above the title (Video, Post, Tool…).
   posts:
-    - title: Mocking Bluetooth in Flutter
+    - kind: Video · in Hebrew
+      title: How I made an animated video with Claude, without drawing a single line
+      text: Animation by prompting instead of drawing.
+      url: https://youtu.be/rQd5ysbqq14
+    - kind: Video · in Hebrew
+      title: "My first (not quite) agent: a daily news digest, without writing code"
+      text: A daily news summary built with AI tools.
+      url: https://youtu.be/UuXpDVFZ1EU
+    - kind: Video
+      title: Slide-in animations in Flutter
+      text: From my Code Closeups series.
+      url: https://youtu.be/bcdVxweFhzI
+    - kind: Post
+      title: Mocking Bluetooth in Flutter
       text: Testing a Bluetooth app without the device.
       url: https://danielle-honig.com/flutter/2023/10/13/mocking-bluetooth-in-flutter-updated.html
-    - title: Animating widgets in Flutter grids
-      text: A three-part series on grid animations.
-      url: https://danielle-honig.com/flutter/2023/09/29/animating-widgets-in-flutter-grids-I.html
-    - title: Testing GPS in Flutter
-      text: Simulating location for reliable tests.
-      url: https://danielle-honig.com/flutter/2024/02/02/test-gps-flutter.html
+    - kind: Tool
+      title: Int to byte array converter
+      text: A free online converter, with the JavaScript code.
+      url: https://danielle-honig.com/tools/2023/12/01/int-to-byte-array-converter.html
 
 # ── The dark band at the bottom ──
 cta:

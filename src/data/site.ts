@@ -17,7 +17,8 @@ export const socials = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/danielle-honigstein-a502bb27/' },
   { label: 'GitHub', url: 'https://github.com/danielle-h/' },
   { label: 'Medium', url: 'https://danielle-h.medium.com/' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@daniellehonigstein3903' },
   { label: 'GitLab', url: 'https://gitlab.com/dsavir' },
 ];
 
-// The home page text (services, workshops, talks, posts, testimonials) is in src/content/home.md.
+// The home page text (services, workshops, talks, posts and videos, testimonials) is in src/content/home.md.

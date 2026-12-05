@@ -9,7 +9,6 @@ import { frontmatter as home } from '../content/home.md';
 const work = (await getCollection('work'))
   .filter((w) => w.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-const medium = socials.find((s) => s.label === 'Medium')!;
 
 // Headings: *stars* in home.md mark words shown in honey colour.
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -153,11 +152,13 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
           <p class="label">{writing.label}</p>
           <h2 set:html={honey(writing.heading)} />
         </div>
-        <a href={medium.url}>{writing.link}</a>
+        <p class="head-links">
+          {writing.links.map((l: any) => <a href={socials.find((s) => s.label === l.site)?.url}>{l.text}</a>)}
+        </p>
       </div>
       <ul class="posts">
         {writing.posts.map((p: any) => (
-          <li><a href={p.url}><span class="post-title">{p.title}</span><span class="post-blurb">{p.text}</span></a></li>
+          <li><a href={p.url}><span class="post-main">{p.kind && <span class="post-kind">{p.kind}</span>}<span class="post-title">{p.title}</span></span><span class="post-blurb">{p.text}</span></a></li>
         ))}
       </ul>
     </div>
@@ -203,7 +204,8 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
 
   .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
   .head-row h2 { margin: 0; }
-  .head-row > a { font-family: var(--font-mono); font-size: 0.9rem; }
+  .head-row > a, .head-links a { font-family: var(--font-mono); font-size: 0.9rem; }
+  .head-links { display: flex; gap: 1.25rem; margin: 0; }
   .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 
   .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
@@ -233,10 +235,12 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
 
   .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .posts li { border-bottom: 1px solid var(--line); }
-  .posts a { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.2rem 0; text-decoration: none; color: var(--text); }
+  .posts a { display: grid; gap: 0.35rem; padding: 1.2rem 0; text-decoration: none; color: var(--text); }
   .posts a:hover .post-title { color: var(--accent-text); }
+  .post-main { display: grid; gap: 0.2rem; }
+  .post-kind { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-text); }
   .post-title { font-size: 1.25rem; font-weight: 600; }
-  .post-blurb { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); align-self: center; }
+  .post-blurb { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
 
   .cta { padding-block: clamp(4rem, 9vw, 6.5rem); text-align: center; }
   .cta-inner { max-width: 44rem; }
