@@ -60,7 +60,7 @@ process:
     - title: Lay the foundations.
       text: Architecture, a clickable prototype and a plan you can follow, with honest estimates.
     - title: Build in small steps.
-      text: Regular builds, so you see progress every week, not only at the end. Fast feedback.
+      text: Regular builds, so you see progress every week, not only at the end. Fast feedback. I use AI tools where they speed things up, and I review and understand every line that ships.
     - title: Ship and support.
       text: Store releases, documentation and the updates afterwards.
     - title: Hand over.
