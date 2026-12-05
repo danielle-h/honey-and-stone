@@ -2,7 +2,7 @@
 title: Sniff Logic
 client: Sniff Logic
 role: "Co-inventor; lead mobile developer"
-years: "20__–today"
+years: "2022–today"
 summary: Mobile apps for devices that turn nasal airflow into information, from a startup whose technology I co-invented. One app helps people with severe disabilities communicate; the other measures breathing in the lab.
 stack: [Flutter, Bluetooth LE, Android, iOS]
 image: /work/sniff-logic.png
@@ -16,7 +16,6 @@ links:
   - label: Sniff Logic
     url: https://www.snifflogic.com/
 ---
-<!-- TODO(Danielle): the start year. -->
 
 ## The challenge
 
