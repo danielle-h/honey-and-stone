@@ -32,7 +32,7 @@ services:
   heading: "Software built like stone, *finished like honey.*"
   items:
     - title: Apps and websites
-      text: Cross-platform apps in Flutter for Android, iOS, desktop and the web, plus native code when the project calls for it. Websites and web apps too, with a backend on Appwrite or Firebase. From the first prototype to release, and the updates after.
+      text: Cross-platform apps in Flutter for Android, iOS, desktop and the web, plus native code when the project calls for it. Websites and web apps too, including the backend. From the first prototype to release, and the updates after.
       stack: [Flutter, Dart, Android / iOS, Desktop & web, Appwrite, Firebase]
     - title: Software for research
       text: Data acquisition apps, experiment control and analysis tools for labs. I speak the language of the scientists who will use the software, so we can plan together.
