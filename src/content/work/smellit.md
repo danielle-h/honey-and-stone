@@ -6,7 +6,7 @@ years: "2024–2026"
 summary: A research app that asks people what they smell in daily life, several times a day, and turns the answers into data for olfaction science. About 2,000 users in more than 10 countries.
 stack: [Flutter, Dart, Appwrite, Push notifications, Android, iOS]
 image: /work/smellit.webp
-imageAlt: "A SMELLiT question screen: 'Are you currently experiencing a smell?' with five answers from 'Yes, certainly' to 'No, certainly not'"
+imageAlt: "A SMELLiT question screen: 'Where are you at the moment?' with indoors, in a vehicle or outdoors, and types of place"
 order: 1
 links:
   - label: The project today (d2smell.org)
