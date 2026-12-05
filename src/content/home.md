@@ -17,8 +17,8 @@ hero:
 
 # ── The four boxes under the top section ──
 highlights:
-  - title: Android & iOS
-    text: Apps shipped to the stores
+  - title: Apps & websites
+    text: Android, iOS, desktop & web
   - title: Hardware
     text: Bluetooth, Arduino, firmware
   - title: Lecturer
