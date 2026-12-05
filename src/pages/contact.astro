@@ -34,8 +34,11 @@ const linkedin = socials.find((s) => s.label === 'LinkedIn')!;
           </select>
         </label>
         <label>Tell me about it<textarea name="message" rows="6" required></textarea></label>
+        <!-- hCaptcha, required by the Web3Forms key. The script below fills this in. -->
+        <div class="h-captcha" data-captcha="true"></div>
         <button class="btn btn--primary" type="submit">Send →</button>
       </form>
+      <script is:inline src="https://web3forms.com/client/script.js" async defer></script>
     </div>
   </section>
 </Base>
