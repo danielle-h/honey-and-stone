@@ -5,6 +5,8 @@ role: "Co-inventor; lead mobile developer"
 years: "20__–today"
 summary: Mobile apps for devices that turn nasal airflow into information, from a startup whose technology I co-invented. One app helps people with severe disabilities communicate; the other measures breathing in the lab.
 stack: [Flutter, Bluetooth LE, Android, iOS]
+image: /work/sniff-logic.png
+imageAlt: "The Sniff Logic app: an on-screen keyboard typed with nasal airflow, with suggested words and a message box"
 order: 2
 links:
   - label: SniffConnect on Google Play
@@ -14,7 +16,7 @@ links:
   - label: Sniff Logic
     url: https://www.snifflogic.com/
 ---
-<!-- TODO(Danielle): the start year, and app screenshots (put them in public/work/ and add image: to the top). -->
+<!-- TODO(Danielle): the start year. -->
 
 ## The challenge
 
