@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { socials } from '../data/site';
+import { site, socials } from '../data/site';
 import { frontmatter as home } from '../content/home.md';
 
 const work = (await getCollection('work'))
@@ -14,9 +14,34 @@ const work = (await getCollection('work'))
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const honey = (s: string, cls = 'honey') => escape(s).replace(/\*([^*]+)\*/g, `<span class="${cls}">$1</span>`);
 
+// Tells search engines who the site belongs to and links her profiles (structured data, not shown on the page).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      description: site.tagline,
+      publisher: { '@id': `${site.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.owner,
+      url: `${site.url}/`,
+      jobTitle: 'Freelance developer',
+      description: home.description,
+      knowsAbout: ['Flutter', 'Mobile app development', 'Research software', 'Bluetooth Low Energy', 'Arduino', 'Lab automation', 'Physics'],
+      sameAs: [...socials.map((s) => s.url), site.personalSite],
+    },
+  ],
+};
+
 const { hero, highlights, services, work: workText, process, teaching, testimonials, writing, cta } = home;
 ---
-<Base description={home.description}>
+<Base description={home.description} jsonLd={jsonLd}>
   <!-- Hero -->
   <section class="hero">
     <div class="drip" aria-hidden="true"></div>

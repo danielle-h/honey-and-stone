@@ -8,9 +8,13 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep this page out of search results (thank-you and 404 pages). */
+  noindex?: boolean;
+  /** Structured data for search engines (JSON-LD), e.g. who the site belongs to. */
+  jsonLd?: object;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false, jsonLd } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.owner}, freelance developer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/brand/og-logo.png', Astro.site);
@@ -30,6 +34,8 @@ const ogImage = new URL('/brand/og-logo.png', Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -42,6 +48,7 @@ const ogImage = new URL('/brand/og-logo.png', Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

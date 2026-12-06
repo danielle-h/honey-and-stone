@@ -12,3 +12,7 @@ Font exception: the site sets its text in **Literata** (npm `@fontsource-variabl
 - Site name, socials, form key and the default description: `src/data/site.ts`.
 - Styles: `src/styles/global.css` (brand tokens + theme roles, light and dark).
 - The personal site (danielle-honig.com) is a separate repo: `../danielle-h.github.io`.
+
+## Search engines
+- `@astrojs/sitemap` writes `sitemap-index.xml` on build; `public/robots.txt` points to it. The thank-you page is filtered out in `astro.config.mjs`.
+- `Base.astro` takes `noindex` (thank-you and 404 pages) and `jsonLd` (structured data). The home page passes a Person/WebSite description built from `site.ts`; its `sameAs` links come from `socials`, so new profiles added there are picked up automatically.
