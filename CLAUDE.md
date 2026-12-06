@@ -16,3 +16,6 @@ Font exception: the site sets its text in **Literata** (npm `@fontsource-variabl
 ## Search engines
 - `@astrojs/sitemap` writes `sitemap-index.xml` on build; `public/robots.txt` points to it. The thank-you page is filtered out in `astro.config.mjs`.
 - `Base.astro` takes `noindex` (thank-you and 404 pages) and `jsonLd` (structured data). The home page passes a Person/WebSite description built from `site.ts`; its `sameAs` links come from `socials`, so new profiles added there are picked up automatically.
+
+## Private notes
+- `notes/` is git-ignored and stays on this computer: checklists and drafts (e.g. `notes/linkedin/`). Published images and the scripts that make them stay in `brand/social/`.

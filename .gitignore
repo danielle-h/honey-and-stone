@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .claude/launch.json
+
+# Private working notes (checklists, drafts); kept on this computer only.
+notes/
