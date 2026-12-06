@@ -41,7 +41,11 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 - [ ] Post from your profile sharing the page's first post, with a sentence of your own
 
 ## Other profiles linking to the site
-- [ ] GitHub profile: website field → honey-and-stone.com
+- [X] GitHub profile: bio mentions honey-and-stone.com; company is "Honey & Stone, Sniff Logic"
 - [ ] Medium bio
 - [ ] YouTube channel descriptions (main channel, and the music channel if it fits)
 - [X] danielle-honig.com (done: menu, footer, home page and About)
+
+## Later: the website
+
+- [ ] A Hebrew page at honey-and-stone.com/he/: a short introduction, the four services in a sentence each, links to the (English) projects, and the contact form with Hebrew labels. A small "עברית" link in the header. About half a day's work.
