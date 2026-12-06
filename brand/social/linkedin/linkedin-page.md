@@ -70,3 +70,9 @@ Python
 Unity
 Technical workshops
 Software architecture
+
+# Personal profile: Services description (max 500 characters)
+
+For the Services section on Danielle's own profile (Open to → Providing services). Written in the first person.
+
+I'm a physicist (PhD) and freelance developer. I build intuitive, reliable apps for Android, iOS, desktop and the web, software for research labs, and apps that talk to sensors and custom hardware over Bluetooth and Wi-Fi. I work in small steps, so you see progress every week, and I finish by showing your team how to maintain and change the code. I also give talks and run hands-on workshops. More at honey-and-stone.com.
