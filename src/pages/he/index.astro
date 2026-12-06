@@ -1,6 +1,7 @@
 ---
 // The Hebrew page. The text comes from src/content/he.md; the project cards from src/content/work/ (in English).
 import '@fontsource-variable/frank-ruhl-libre';
+import '../../styles/hebrew.css';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WorkCard from '../../components/WorkCard.astro';
@@ -116,13 +117,7 @@ const { hero, services, work: workText, teaching, contact } = he;
 </Base>
 
 <style>
-  /* Hebrew: Frank Ruhl Libre for Hebrew letters; Latin words (Flutter, Git…) keep the site's fonts. */
-  :global(:root[lang='he']) {
-    --font-display: "Literata Variable", "Frank Ruhl Libre Variable", Georgia, serif;
-    /* Labels and buttons: Hebrew font first, so spaces and brackets aren't monospace-wide. */
-    --font-mono: "Frank Ruhl Libre Variable", "JetBrains Mono", ui-monospace, monospace;
-  }
-  :global(:root[lang='he'] main .label) { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+  /* Fonts for Hebrew: src/styles/hebrew.css */
   main { line-height: 1.65; }
 
   .hero { position: relative; padding-block: clamp(6rem, 12vw, 9rem) clamp(3.5rem, 7vw, 5.5rem); overflow: hidden; }

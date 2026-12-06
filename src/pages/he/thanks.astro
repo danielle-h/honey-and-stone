@@ -1,6 +1,7 @@
 ---
 // Where the Hebrew contact form sends people after a message is sent.
 import '@fontsource-variable/frank-ruhl-libre';
+import '../../styles/hebrew.css';
 import Base from '../../layouts/Base.astro';
 ---
 <Base lang="he" title="תודה! · Honey & Stone" rawTitle noindex>
@@ -13,12 +14,3 @@ import Base from '../../layouts/Base.astro';
     </div>
   </section>
 </Base>
-
-<style>
-  :global(:root[lang='he']) {
-    --font-display: "Literata Variable", "Frank Ruhl Libre Variable", Georgia, serif;
-    /* Labels and buttons: Hebrew font first, so spaces and brackets aren't monospace-wide. */
-    --font-mono: "Frank Ruhl Libre Variable", "JetBrains Mono", ui-monospace, monospace;
-  }
-  :global(:root[lang='he'] main .label) { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
-</style>

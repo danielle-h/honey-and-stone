@@ -1,0 +1,20 @@
+/* Fonts for the Hebrew pages (/he/). Imported by src/pages/he/*.astro.
+   Hebrew letters use Frank Ruhl Libre; Latin words (Flutter, Git…) keep the site's English fonts.
+   Hebrew letters look small next to Latin ones at the same size, so this copy of the font
+   only covers Hebrew letters and draws them larger. Change size-adjust to make them bigger or smaller. */
+@font-face {
+  font-family: 'Frank Ruhl Hebrew';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('../../node_modules/@fontsource-variable/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  size-adjust: 115%;
+}
+
+:root[lang='he'] {
+  --font-display: "Literata Variable", "Frank Ruhl Hebrew", "Frank Ruhl Libre Variable", Georgia, serif;
+  /* Labels and buttons: Hebrew font first, so spaces and brackets aren't monospace-wide. */
+  --font-mono: "Frank Ruhl Hebrew", "Frank Ruhl Libre Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+:root[lang='he'] main .label { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
