@@ -19,3 +19,9 @@ Font exception: the site sets its text in **Literata** (npm `@fontsource-variabl
 
 ## Private notes
 - `notes/` is git-ignored and stays on this computer: checklists and drafts (e.g. `notes/linkedin/`). Published images and the scripts that make them stay in `brand/social/`.
+
+## Hebrew page
+- `/he/` (`src/pages/he/index.astro`) with its text in `src/content/he.md`; `/he/thanks/` is where its form redirects. Project cards stay in English.
+- `Base.astro` takes `lang="he"` (right-to-left page, header and footer stay English left-to-right) and `rawTitle`. The home page and `/he/` point to each other with `hreflang`.
+- Hebrew text uses Frank Ruhl Libre (`@fontsource-variable/frank-ruhl-libre`), after Literata in the font stack, so Latin words keep the site's fonts.
+- The header shows "עברית" (or "English" on the Hebrew page). On phones the header keeps only the language link, the theme toggle and Contact.

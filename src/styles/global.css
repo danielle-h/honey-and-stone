@@ -176,3 +176,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   color: var(--muted);
 }
 .prose code { font-family: var(--font-mono); font-size: 0.88em; }
+
+/* Right-to-left pages (the Hebrew page): the header and footer stay in English, left to right. */
+[dir='rtl'] .site-header,
+[dir='rtl'] footer.stone { direction: ltr; }

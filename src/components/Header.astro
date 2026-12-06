@@ -6,6 +6,8 @@ const nav = [
   { href: '/about/', label: 'About' },
 ];
 const path = Astro.url.pathname;
+// The language link: to the Hebrew page from everywhere else, and back to English from it.
+const onHebrew = path.startsWith('/he/');
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -23,12 +25,17 @@ const path = Astro.url.pathname;
           </li>
         ))}
         <li>
+          {onHebrew
+            ? <a href="/" lang="en" hreflang="en">English</a>
+            : <a href="/he/" lang="he" hreflang="he" class="lang-he">עברית</a>}
+        </li>
+        <li>
           <button type="button" class="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
             <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
           </button>
         </li>
-        <li><a href="/contact/" class="btn btn--primary small">Contact</a></li>
+        <li><a href={onHebrew ? '/he/#contact' : '/contact/'} class="btn btn--primary small">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -90,6 +97,7 @@ const path = Astro.url.pathname;
   nav a:not(.btn):hover,
   nav a[aria-current='page'] { color: var(--accent-text); }
   .small { padding: 0.55em 1em; font-size: 0.85rem; }
+  nav a.lang-he { font-family: var(--font-display); font-size: 1rem; }
 
   .theme-toggle {
     display: grid;
@@ -122,8 +130,9 @@ const path = Astro.url.pathname;
 
   @media (max-width: 640px) {
     .brand img { height: 28px; }
-    /* Phones: keep Work, the theme toggle and Contact. Services, Lecturing and About are in the footer. */
-    li:nth-child(1), li:nth-child(3), li:nth-child(4) { display: none; }
+    /* Phones: keep the language link, the theme toggle and Contact. Services, Work, Lecturing and About are in the footer
+       (and "See the work" is on the home page). */
+    li:nth-child(1), li:nth-child(2), li:nth-child(3), li:nth-child(4) { display: none; }
     ul { gap: 0.75rem; }
     .theme-toggle { width: 40px; height: 40px; }
   }

@@ -1,0 +1,23 @@
+---
+// Where the Hebrew contact form sends people after a message is sent.
+import '@fontsource-variable/frank-ruhl-libre';
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="he" title="תודה! · Honey & Stone" rawTitle noindex>
+  <section class="section">
+    <div class="wrap prose">
+      <p class="label">ההודעה נשלחה</p>
+      <h1>תודה רבה!</h1>
+      <p>קיבלתי את ההודעה ואחזור אליכם בהקדם.</p>
+      <p><a href="/he/">→ חזרה לעמוד בעברית</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  :global(:root[lang='he']) {
+    --font-display: "Literata Variable", "Frank Ruhl Libre Variable", Georgia, serif;
+    --font-mono: "JetBrains Mono", "Frank Ruhl Libre Variable", ui-monospace, monospace;
+  }
+  :global(:root[lang='he'] main .label) { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+</style>

@@ -1,0 +1,177 @@
+---
+// The Hebrew page. The text comes from src/content/he.md; the project cards from src/content/work/ (in English).
+import '@fontsource-variable/frank-ruhl-libre';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { site } from '../../data/site';
+import { frontmatter as he } from '../../content/he.md';
+
+const work = (await getCollection('work'))
+  .filter((w) => w.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Headings: *stars* in he.md mark words shown in honey colour.
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const honey = (s: string, cls = 'honey') => escape(s).replace(/\*([^*]+)\*/g, `<span class="${cls}">$1</span>`);
+
+const { hero, services, work: workText, teaching, contact } = he;
+---
+<Base lang="he" title={he.title} rawTitle description={he.description}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="drip" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="label honey-label">{hero.label}</p>
+        <h1 set:html={honey(hero.heading)} />
+        <p class="lede">{hero.lede}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#contact">{hero.primaryButton}</a>
+          <a class="btn btn--ghost" href="#work">{hero.secondaryButton}</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <img class="only-light" src="/brand/honey-and-stone-icon.svg" alt="" width="240" height="240" />
+        <img class="only-dark" src="/brand/honey-and-stone-icon-dark-ui.svg" alt="" width="240" height="240" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="wrap">
+      <p class="label">{services.label}</p>
+      <h2 set:html={honey(services.heading, 'sweet')} />
+      <div class="services">
+        {services.items.map((s: any, i: number) => (
+          <article class="service">
+            <span class="num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects (the cards are in English) -->
+  <section id="work" class="section section--alt">
+    <div class="wrap">
+      <p class="label">{workText.label}</p>
+      <h2>{workText.heading}</h2>
+      <p class="note">{workText.note}</p>
+      <div class="work-grid" dir="ltr" lang="en">
+        {work.map((w) => (
+          <WorkCard id={w.id} title={w.data.title} client={w.data.client} summary={w.data.summary}
+            stack={w.data.stack} image={w.data.image} imageAlt={w.data.imageAlt} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lectures & workshops -->
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="label">{teaching.label}</p>
+      <h2>{teaching.heading}</h2>
+      <p class="section-lede">{teaching.text}</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section section--alt">
+    <div class="wrap grid">
+      <div>
+        <p class="label">{contact.label}</p>
+        <h2>{contact.heading}</h2>
+        <p class="section-lede">{contact.text}</p>
+        <p class="alt">{contact.email}<a href={`mailto:${site.email}`}><bdi>{site.email}</bdi></a></p>
+      </div>
+
+      <form class="form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={site.formKey} />
+        <input type="hidden" name="subject" value="New enquiry from honey-and-stone.com (Hebrew page)" />
+        <input type="hidden" name="from_name" value="Honey & Stone website" />
+        <input type="hidden" name="redirect" value={`${site.url}/he/thanks/`} />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label>{contact.name}<input name="name" required autocomplete="name" /></label>
+        <label>{contact.emailField}<input name="email" type="email" required autocomplete="email" dir="ltr" /></label>
+        <label>{contact.company} <span>{contact.optional}</span><input name="company" autocomplete="organization" /></label>
+        <label>{contact.projectType}
+          <select name="project_type">
+            {contact.projectTypes.map((t: string) => <option>{t}</option>)}
+          </select>
+        </label>
+        <label>{contact.message}<textarea name="message" rows="6" required></textarea></label>
+        <!-- hCaptcha, required by the Web3Forms key. The script below fills this in. -->
+        <div class="h-captcha" data-captcha="true"></div>
+        <button class="btn btn--primary" type="submit">{contact.send}</button>
+      </form>
+      <script is:inline src="https://web3forms.com/client/script.js" async defer></script>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hebrew: Frank Ruhl Libre for Hebrew letters; Latin words (Flutter, Git…) keep the site's fonts. */
+  :global(:root[lang='he']) {
+    --font-display: "Literata Variable", "Frank Ruhl Libre Variable", Georgia, serif;
+    --font-mono: "JetBrains Mono", "Frank Ruhl Libre Variable", ui-monospace, monospace;
+  }
+  :global(:root[lang='he'] main .label) { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+  main { line-height: 1.65; }
+
+  .hero { position: relative; padding-block: clamp(6rem, 12vw, 9rem) clamp(3.5rem, 7vw, 5.5rem); overflow: hidden; }
+  .drip {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: clamp(44px, 5.5vw, 72px);
+    background: url('/brand/drip-edge.svg') repeat-x left top / auto 100%;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+  .hero h1 { max-width: 14ch; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.15; }
+  .honey-label, section :global(.honey) { color: var(--accent-text); }
+  section :global(.sweet) { color: var(--accent-text); font-weight: 400; }
+  .lede { font-size: clamp(1.15rem, 1.8vw, 1.3rem); color: var(--muted); max-width: 38rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero-mark img { width: clamp(180px, 20vw, 260px); }
+
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); overflow: hidden; margin-top: 2.5rem; }
+  .service { background: var(--bg); padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .service p { color: var(--muted); }
+  .num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-text); display: block; margin-bottom: 0.75rem; }
+
+  .note { color: var(--muted); margin-bottom: 2rem; }
+  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; text-align: left; }
+
+  .narrow { max-width: 52rem; }
+  .section-lede { color: var(--muted); font-size: 1.2rem; max-width: 42rem; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .alt { font-size: 1.05rem; }
+  .form { display: grid; gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  label { display: grid; gap: 0.4rem; font-size: 1rem; }
+  label span { color: var(--muted); }
+  input, select, textarea {
+    font: inherit;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.7em 0.8em;
+    width: 100%;
+  }
+  input[dir='ltr'] { text-align: right; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--hs-honey); outline-offset: 1px; border-color: transparent; }
+  .hp { display: none; }
+  button { justify-self: start; border: 0; cursor: pointer; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .grid { grid-template-columns: 1fr; }
+    .hero-mark { display: none; }
+    .services, .work-grid { grid-template-columns: 1fr; }
+  }
+</style>

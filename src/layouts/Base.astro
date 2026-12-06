@@ -12,16 +12,23 @@ interface Props {
   noindex?: boolean;
   /** Structured data for search engines (JSON-LD), e.g. who the site belongs to. */
   jsonLd?: object;
+  /** Page language. 'he' makes the page right-to-left; the header and footer stay in English, left-to-right. */
+  lang?: 'en' | 'he';
+  /** Use this title as is, without adding the site name (e.g. a page with its own Hebrew title). */
+  rawTitle?: boolean;
 }
 
-const { title, description = site.description, noindex = false, jsonLd } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.owner}, freelance developer`;
+const { title, description = site.description, noindex = false, jsonLd, lang = 'en', rawTitle = false } = Astro.props;
+const fullTitle = rawTitle && title ? title : title ? `${title} · ${site.name}` : `${site.name} · ${site.owner}, freelance developer`;
+// The home page and the Hebrew page are versions of each other: tell search engines.
+const path = Astro.url.pathname;
+const hasHebrew = path === '/' || path === '/he/';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Link-preview image, made by brand/social/make-og-image.mjs. The logo is centred so it survives cropping.
 const ogImage = new URL('/brand/og-image.png', Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={lang === 'he' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,6 +42,8 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hasHebrew && <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />}
+    {hasHebrew && <link rel="alternate" hreflang="he" href={new URL('/he/', Astro.site)} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -43,6 +52,7 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
     <meta name="theme-color" content="#EFEAE2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1F1D1B" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_GB'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -65,14 +75,16 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
 </html>
 
 <style>
+  /* Hidden above the page until focused (not off to the side, which would let right-to-left pages scroll sideways). */
   .skip {
     position: absolute;
-    left: -999px;
+    left: 0.5rem;
     top: 0.5rem;
+    transform: translateY(-200%);
     background: var(--hs-honey);
     color: var(--hs-night);
     padding: 0.5rem 1rem;
     z-index: 100;
   }
-  .skip:focus { left: 0.5rem; }
+  .skip:focus { transform: none; }
 </style>
