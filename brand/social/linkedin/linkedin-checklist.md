@@ -23,7 +23,7 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 
 ### First steps after setup
 - [X] First post on the page: a short introduction and a link to the site
-- [ ] Invite relevant connections to follow the page
+- [X] Invite relevant connections to follow the page
 
 ## Your personal profile
 
