@@ -22,7 +22,7 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 - [X] Services on the page (needs an hourly rate, or leave it unpublished)
 
 ### First steps after setup
-- [ ] First post on the page: a short introduction and a link to the site
+- [X] First post on the page: a short introduction and a link to the site
 - [ ] Invite relevant connections to follow the page
 
 ## Your personal profile
@@ -37,8 +37,8 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 
 ### Nice to have
 - [X] **Featured** section: a link to honey-and-stone.com, and maybe your best talk video or post
-- [ ] **About** section: a line about freelancing at Honey & Stone, consistent with the site
-- [ ] Post from your profile sharing the page's first post, with a sentence of your own
+- [X] **About** section: a line about freelancing at Honey & Stone, consistent with the site
+- [X] Post from your profile sharing the page's first post, with a sentence of your own
 
 ## Other profiles linking to the site
 - [X] GitHub profile: bio mentions honey-and-stone.com; company is "Honey & Stone, Sniff Logic"
