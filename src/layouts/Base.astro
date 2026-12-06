@@ -17,7 +17,8 @@ interface Props {
 const { title, description = site.description, noindex = false, jsonLd } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.owner}, freelance developer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/brand/og-logo.png', Astro.site);
+// Link-preview image, made by brand/social/make-og-image.mjs. The logo is centred so it survives cropping.
+const ogImage = new URL('/brand/og-image.png', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -47,6 +48,9 @@ const ogImage = new URL('/brand/og-logo.png', Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="The Honey & Stone logo: a stone block with honey dripping over it" />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

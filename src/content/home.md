@@ -5,7 +5,7 @@
 # Text with a colon (:) or starting with a quote must stay inside "double quotes".
 
 # The description search engines and link previews show.
-description: "Danielle Honigstein is a physicist and freelance developer who builds intuitive, reliable mobile apps, research software and hardware-connected systems."
+description: "Danielle Honigstein is a physicist and freelance developer who builds intuitive, reliable apps, websites, research software and hardware-connected systems."
 
 # ── Top of the page ──
 hero:
@@ -98,6 +98,10 @@ teaching:
       year: "2026"
       title: "Pray. Prompt. Submit."
       url: "https://youtu.be/pJwubYKT7kk?si=CqEYr-JcPNlCPapE&t=2774"
+    - event: Flutteristas Conference
+      year: "2025"
+      title: "Hosting Flutter web apps on GitLab Pages"
+      url: "https://www.youtube.com/watch?v=ftTXXAx8AxM&t=31060s"
     - event: Medium Day
       year: "2025"
       title: "Write about your code workshop"
