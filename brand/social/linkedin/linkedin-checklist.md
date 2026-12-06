@@ -43,7 +43,7 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 ## Other profiles linking to the site
 - [X] GitHub profile: bio mentions honey-and-stone.com; company is "Honey & Stone, Sniff Logic"
 - [X] Medium bio
-- [ ] YouTube channel descriptions (main channel, and the music channel if it fits)
+- [X] YouTube channel descriptions (main channel, and the music channel if it fits)
 - [X] danielle-honig.com (done: menu, footer, home page and About)
 
 ## Later: the website
