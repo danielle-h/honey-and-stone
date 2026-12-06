@@ -36,7 +36,7 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 - [X] **Services** (Open to → Providing services): up to 10 services, mobile and app development first, with the description from the end of `linkedin-page.md`
 
 ### Nice to have
-- [ ] **Featured** section: a link to honey-and-stone.com, and maybe your best talk video or post
+- [X] **Featured** section: a link to honey-and-stone.com, and maybe your best talk video or post
 - [ ] **About** section: a line about freelancing at Honey & Stone, consistent with the site
 - [ ] Post from your profile sharing the page's first post, with a sentence of your own
 
