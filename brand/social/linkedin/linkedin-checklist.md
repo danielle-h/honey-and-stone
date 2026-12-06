@@ -5,21 +5,21 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 ## The Honey & Stone page
 
 ### Must have
-- [ ] Page created, with the address linkedin.com/company/honey-and-stone (or similar)
-- [ ] Logo: `linkedin-logo-400.png`
-- [ ] Cover image: `linkedin-banner-2256x382.png`, the whole image visible
-- [ ] Tagline: the new one, ending "…apps, websites, research software and hardware-connected systems."
-- [ ] Description (overview): pasted from `linkedin-page.md`
-- [ ] Website: https://honey-and-stone.com
-- [ ] Industry: Software Development; size: 0–1 employees; type: Self-employed
-- [ ] Button: **Visit website** → https://honey-and-stone.com
-- [ ] Checked with **View as member**: logo, cover and texts look right
+- [X] Page created, with the address linkedin.com/company/honey-and-stone (or similar)
+- [X] Logo: `linkedin-logo-400.png`
+- [X] Cover image: `linkedin-banner-2256x382.png`, the whole image visible
+- [X] Tagline: the new one, ending "…apps, websites, research software and hardware-connected systems."
+- [X] Description (overview): pasted from `linkedin-page.md`
+- [X] Website: https://honey-and-stone.com
+- [X] Industry: Software Development; size: 0–1 employees; type: Self-employed
+- [X] Button: **Visit website** → https://honey-and-stone.com
+- [X] Checked with **View as member**: logo, cover and texts look right
 
 ### Nice to have
-- [ ] Specialties (skip if the field still doesn't work)
-- [ ] Location
+- [X] Specialties (skip if the field still doesn't work)
+- [X] Location
 - [ ] Email domain: only after creating an @honey-and-stone.com address (Namecheap email forwarding)
-- [ ] Services on the page (needs an hourly rate, or leave it unpublished)
+- [X] Services on the page (needs an hourly rate, or leave it unpublished)
 
 ### First steps after setup
 - [ ] First post on the page: a short introduction and a link to the site
@@ -28,12 +28,12 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 ## Your personal profile
 
 ### Must have
-- [ ] **Experience:** a current entry, "Freelance developer" at **Honey & Stone**, picked from the list so the logo appears
-- [ ] **Experience:** the Weizmann Institute position has an end date, so it's in the past. The external lecturer role, if listed, is described as external.
-- [ ] **Headline:** mentions freelance work, for example "Freelance developer · Flutter, research software, devices that talk to phones · Physicist (PhD)"
-- [ ] **Intro website** (Edit intro → Website): honey-and-stone.com, with link text such as "My freelance work"
-- [ ] **Contact info:** honey-and-stone.com as *Company*, danielle-honig.com as *Personal* (or *Blog*)
-- [ ] **Services** (Open to → Providing services): up to 10 services, mobile and app development first, with the description from the end of `linkedin-page.md`
+- [X] **Experience:** a current entry, "Freelance developer" at **Honey & Stone**, picked from the list so the logo appears
+- [X] **Experience:** the Weizmann Institute position has an end date, so it's in the past. The external lecturer role, if listed, is described as external.
+- [X] **Headline:** mentions freelance work, for example "Freelance developer · Flutter, research software, devices that talk to phones · Physicist (PhD)"
+- [X] ~~**Intro website**~~: LinkedIn no longer has a website in the intro; the contact info covers it, and the Featured section gives a visible link
+- [X] **Contact info:** honey-and-stone.com as *Company*, danielle-honig.com as *Personal* (or *Blog*)
+- [X] **Services** (Open to → Providing services): up to 10 services, mobile and app development first, with the description from the end of `linkedin-page.md`
 
 ### Nice to have
 - [ ] **Featured** section: a link to honey-and-stone.com, and maybe your best talk video or post
@@ -44,4 +44,4 @@ Tick each box (`[x]`) as you do it. The texts and images are in `linkedin-page.m
 - [ ] GitHub profile: website field → honey-and-stone.com
 - [ ] Medium bio
 - [ ] YouTube channel descriptions (main channel, and the music channel if it fits)
-- [ ] danielle-honig.com (done: menu, footer, home page and About)
+- [X] danielle-honig.com (done: menu, footer, home page and About)
