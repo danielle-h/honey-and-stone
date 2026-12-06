@@ -10,7 +10,7 @@ const linkedin = socials.find((s) => s.label === 'LinkedIn')!;
         <p class="label">Contact</p>
         <h1>Let's build something solid.</h1>
         <p class="lede">Tell me a little about your project: what it should do, who it's for, and any timeline or budget you have in mind. It's fine if it's still a rough idea.</p>
-        <p class="alt">Prefer LinkedIn? <a href={linkedin.url}>Message me there</a>.</p>
+        <p class="alt">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>. Or <a href={linkedin.url}>message me on LinkedIn</a>.</p>
       </div>
 
       <form class="form" action="https://api.web3forms.com/submit" method="POST">

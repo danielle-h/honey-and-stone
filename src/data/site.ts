@@ -7,6 +7,7 @@ export const site = {
   description:
     'Danielle Honigstein is a physicist and freelance developer who builds intuitive, reliable apps, websites, research software and hardware-connected systems.',
   url: 'https://honey-and-stone.com',
+  email: 'danielle@honey-and-stone.com',
   personalSite: 'https://danielle-honig.com',
   // Web3Forms key from the contact form on danielle-honig.com. Submissions arrive by email.
   // You can create a separate key for this domain at https://web3forms.com
