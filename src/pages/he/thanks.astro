@@ -17,7 +17,8 @@ import Base from '../../layouts/Base.astro';
 <style>
   :global(:root[lang='he']) {
     --font-display: "Literata Variable", "Frank Ruhl Libre Variable", Georgia, serif;
-    --font-mono: "JetBrains Mono", "Frank Ruhl Libre Variable", ui-monospace, monospace;
+    /* Labels and buttons: Hebrew font first, so spaces and brackets aren't monospace-wide. */
+    --font-mono: "Frank Ruhl Libre Variable", "JetBrains Mono", ui-monospace, monospace;
   }
   :global(:root[lang='he'] main .label) { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
 </style>

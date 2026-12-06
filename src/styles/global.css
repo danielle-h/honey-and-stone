@@ -179,4 +179,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Right-to-left pages (the Hebrew page): the header and footer stay in English, left to right. */
 [dir='rtl'] .site-header,
-[dir='rtl'] footer.stone { direction: ltr; }
+[dir='rtl'] footer.stone {
+  direction: ltr;
+  /* Keep the English fonts here; the Hebrew page changes them for its own content. */
+  --font-display: "Literata Variable", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
