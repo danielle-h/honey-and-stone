@@ -4,7 +4,7 @@ import '@fontsource-variable/frank-ruhl-libre';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import { site } from '../../data/site';
+import { site, socials } from '../../data/site';
 import { frontmatter as he } from '../../content/he.md';
 
 const work = (await getCollection('work'))
@@ -15,6 +15,7 @@ const work = (await getCollection('work'))
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const honey = (s: string, cls = 'honey') => escape(s).replace(/\*([^*]+)\*/g, `<span class="${cls}">$1</span>`);
 
+const linkedin = socials.find((s) => s.label === 'LinkedIn')!;
 const { hero, services, work: workText, teaching, contact } = he;
 ---
 <Base lang="he" title={he.title} rawTitle description={he.description}>
@@ -86,7 +87,7 @@ const { hero, services, work: workText, teaching, contact } = he;
         <p class="label">{contact.label}</p>
         <h2>{contact.heading}</h2>
         <p class="section-lede">{contact.text}</p>
-        <p class="alt">{contact.email}<a href={`mailto:${site.email}`}><bdi>{site.email}</bdi></a></p>
+        <p class="alt">{contact.email}<a href={`mailto:${site.email}`}><bdi>{site.email}</bdi></a>{contact.linkedinBefore}<a href={linkedin.url}>{contact.linkedin}</a>.</p>
       </div>
 
       <form class="form" action="https://api.web3forms.com/submit" method="POST">
@@ -151,6 +152,7 @@ const { hero, services, work: workText, teaching, contact } = he;
 
   .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   .alt { font-size: 1.05rem; }
+  .alt bdi { white-space: nowrap; }
   .form { display: grid; gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: clamp(1.5rem, 3vw, 2.25rem); }
   label { display: grid; gap: 0.4rem; font-size: 1rem; }
   label span { color: var(--muted); }

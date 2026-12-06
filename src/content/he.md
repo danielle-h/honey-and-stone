@@ -49,6 +49,9 @@ contact:
   heading: יש לכם פרויקט בראש?
   text: "ספרו לי קצת על הפרויקט: מה הוא צריך לעשות, למי הוא מיועד, ואם יש לוח זמנים או תקציב. זה בסדר גמור אם זה עדיין רעיון ראשוני."
   email: "מעדיפים מייל? כתבו לי ל-"
+  # After the email address: the text before the LinkedIn link, then the link text.
+  linkedinBefore: ". או "
+  linkedin: שלחו לי הודעה בלינקדאין
   # The form. Labels and the options in the project-type list.
   name: שם
   emailField: אימייל
