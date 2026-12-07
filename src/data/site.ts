@@ -13,7 +13,7 @@ export const site = {
   // You can create a separate key for this domain at https://web3forms.com
   formKey: '07400497-0bba-4e59-a636-342a79b01c3b',
   // Cloudflare Web Analytics token: counts visits without cookies. Empty = no analytics script.
-  cloudflareAnalytics: '',
+  cloudflareAnalytics: '5030af648aa74bcfa60044dd9639dfa2',
 };
 
 export const socials = [
