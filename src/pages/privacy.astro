@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy" description="What this site collects about visitors, and what it doesn't.">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="label">Privacy</p>
+      <h1>Privacy</h1>
+      <p><strong>No cookies.</strong> This site doesn't set cookies, and there are no ads or trackers.</p>
+      <p><strong>Visit counts.</strong> I use Cloudflare Web Analytics to see how many people visit and which pages they read. It doesn't use cookies or identify you; it records things like the page, the referring site, the country and the browser type.</p>
+      <p><strong>Contact form.</strong> If you write to me through the <a href="/contact/">contact form</a>, your name, email address and message are sent to me by email through Web3Forms. I use them only to reply, and never share them.</p>
+      <p>Questions? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

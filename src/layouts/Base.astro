@@ -63,6 +63,10 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
     <meta property="og:image:alt" content="The Honey & Stone logo: a stone block with honey dripping over it" />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {site.cloudflareAnalytics && (
+      // Cloudflare Web Analytics: counts visits without cookies (see /privacy/).
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalytics })}></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

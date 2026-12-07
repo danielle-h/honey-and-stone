@@ -12,6 +12,8 @@ export const site = {
   // Web3Forms key from the contact form on danielle-honig.com. Submissions arrive by email.
   // You can create a separate key for this domain at https://web3forms.com
   formKey: '07400497-0bba-4e59-a636-342a79b01c3b',
+  // Cloudflare Web Analytics token: counts visits without cookies. Empty = no analytics script.
+  cloudflareAnalytics: '',
 };
 
 export const socials = [
