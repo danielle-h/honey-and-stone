@@ -32,6 +32,11 @@ jobs:
       - run: npm run build
       # Every internal link, image and #anchor must point to something that exists.
       - run: npm run check-links
+      # Nothing is loaded from other sites except the services listed in scripts/check-privacy.mjs.
+      - run: npm run check-privacy
+      # Browser tests: every page passes the accessibility check, in both themes.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

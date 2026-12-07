@@ -2,7 +2,7 @@
 
 Professional site for Danielle Honigstein's freelance work, at https://honey-and-stone.com. Built with Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
-After any change run `npm run check`, `npm run build` and `npm run check-links` (every internal link and #anchor must exist). The workflow runs the same steps and publishes nothing if one fails.
+After any change run `npm run check`, `npm run build`, `npm run check-links` (every internal link and #anchor must exist), `npm run check-privacy` (nothing loaded from other sites except the services in `scripts/check-privacy.mjs`; a new one must also go on the privacy page) and `npm run test:browser` (accessibility of every page in both themes; first time: `npx playwright install chromium`). The workflow runs the same steps and publishes nothing if one fails.
 
 Brand: follow `brand/BRAND.md`. Use the logo and icon files in `brand/` as-is (never redraw them) and the colours from `brand/tokens/`.
 

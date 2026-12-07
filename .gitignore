@@ -6,3 +6,5 @@ dist/
 
 # Private working notes (checklists, drafts); kept on this computer only.
 notes/
+test-results/
+playwright-report/
