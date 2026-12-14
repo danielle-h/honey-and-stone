@@ -28,7 +28,7 @@ The app asks for these permissions only to do its job:
 - **Notifications**: to show the notification with a Stop button while the prayer plays.
 - **Alarms and reminders**: to play the prayer at the exact time you set.
 - **Run after restart**: to keep your scheduled recitation if the phone restarts.
-- **Full-screen alert and background playback**: so the prayer plays on time even when the phone is locked or on Do Not Disturb.
+- **Background playback and Do Not Disturb**: so the prayer plays on time even when the phone is locked or on Do Not Disturb.
 - **Choosing a file**: only the file you pick when you upload your own recording. The app doesn't read your other files.
 
 ## Google Play
