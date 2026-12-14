@@ -27,6 +27,7 @@ const { hero, services, work: workText, teaching, contact } = he;
       <div>
         <p class="label honey-label">{hero.label}</p>
         <h1 set:html={honey(hero.heading)} />
+        <p class="offer">{hero.offer}</p>
         <p class="lede">{hero.lede}</p>
         <div class="actions">
           <a class="btn btn--primary" href="#contact">{hero.primaryButton}</a>
@@ -131,6 +132,8 @@ const { hero, services, work: workText, teaching, contact } = he;
   .honey-label, section :global(.honey) { color: var(--accent-text); }
   section :global(.sweet) { color: var(--accent-text); font-weight: 400; }
   .lede { font-size: clamp(1.15rem, 1.8vw, 1.3rem); color: var(--muted); max-width: 38rem; }
+  /* What I offer: the first thing to read after the tagline. */
+  .offer { font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--text); max-width: 36rem; margin-bottom: 1.25rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .hero-mark img { width: clamp(180px, 20vw, 260px); }
 

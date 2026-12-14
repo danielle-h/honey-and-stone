@@ -11,7 +11,9 @@ description: "Danielle Honigstein is a physicist and freelance developer who bui
 hero:
   label: "Danielle Honigstein, PhD · Freelance developer"
   heading: "*The art* and architecture *of code*"
-  lede: "Mobile apps, research software and hardware-connected systems for labs, startups and teams, from the first prototype to release and the updates after. A physicist, a programmer and a creative thinker, I'm at my best where science, technology and people come together."
+  # What I offer, shown larger, then a second paragraph about me.
+  offer: "Mobile apps, research software and hardware-connected systems for labs, startups and teams, from the first prototype to release and the updates after."
+  lede: "A physicist, a programmer and a creative thinker, I'm at my best where science, technology and people come together."
   primaryButton: Start a project
   secondaryButton: See the work
 
