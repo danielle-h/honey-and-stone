@@ -11,6 +11,8 @@ imageAlt: Auto Tefilat HaDerech app icon
 links:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech
+  - label: Privacy policy
+    url: /privacy/tefilat-haderech/
   - label: How I built it
     url: https://danielle-honig.com/flutter/2023/12/08/a-prayer-for-the-way.html
 ---
