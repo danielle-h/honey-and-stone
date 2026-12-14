@@ -14,9 +14,10 @@ This policy covers the Android app "Tefilat HaDerech" ("<bdi lang="he">תפיל�
 
 The app saves these on your phone only:
 
-- Your settings: voice, language, theme, and whether you're returning today.
+- Your settings: voice, prayer version, volume, language, theme, and whether you're returning today.
 - The time of a recitation you scheduled.
 - A copy of a recording you chose to upload, if you did.
+- How often you've used the app, and when it last asked for feedback or a rating, so it doesn't ask too often.
 
 None of this is sent anywhere. Uninstalling the app deletes it.
 
@@ -27,6 +28,7 @@ The app asks for these permissions only to do its job:
 - **Notifications**: to show the notification with a Stop button while the prayer plays.
 - **Alarms and reminders**: to play the prayer at the exact time you set.
 - **Run after restart**: to keep your scheduled recitation if the phone restarts.
+- **Full-screen alert and background playback**: so the prayer plays on time even when the phone is locked or on Do Not Disturb.
 - **Choosing a file**: only the file you pick when you upload your own recording. The app doesn't read your other files.
 
 ## Google Play
@@ -53,7 +55,7 @@ If you email me for support or feedback, I keep the emails to answer you and to 
 
 ## Links to other sites
 
-The app has links to other sites: my website, the app's source code on GitHub, Buy Me a Coffee and the feedback form. These sites have their own privacy policies.
+The app has links to other sites: my websites, the app's source code on GitHub, Buy Me a Coffee and the feedback form. These sites have their own privacy policies.
 
 ## Sharing your information
 
@@ -61,7 +63,7 @@ I don't sell your information. I don't share it with anyone, except as described
 
 ## Children
 
-The app doesn't collect information from anyone, including children. The feedback form is optional and is not meant for children under 13.
+The app itself doesn't collect information from anyone, including children. The feedback form is optional and is not meant for children under 13.
 
 ## Changes to this policy
 
@@ -69,7 +71,7 @@ If the app starts using information in a new way, I'll update this policy before
 
 ## Problems with the app
 
-The app doesn't report crashes or errors to me. If something doesn't work, please tell me by email or [open an issue on GitHub](https://github.com/danielle-h/auto-tefilat-haderech/issues).
+The app doesn't report crashes or errors to me. Google Play may show me anonymous crash statistics, if you allowed your phone to share them with app developers. If something doesn't work, please tell me by email or [open an issue on GitHub](https://github.com/danielle-h/auto-tefilat-haderech/issues).
 
 ## Contact
 
