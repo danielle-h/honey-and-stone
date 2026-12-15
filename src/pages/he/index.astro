@@ -25,7 +25,7 @@ const { hero, services, work: workText, teaching, contact } = he;
     <div class="drip" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="label honey-label">{hero.label}</p>
+        <p class="tagline">{hero.tagline}</p>
         <h1 set:html={honey(hero.heading)} />
         <p class="offer">{hero.offer}</p>
         <p class="lede">{hero.lede}</p>
@@ -128,7 +128,8 @@ const { hero, services, work: workText, teaching, contact } = he;
     background: url('/brand/drip-edge.svg') repeat-x left top / auto 100%;
   }
   .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
-  .hero h1 { max-width: 14ch; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.15; }
+  .tagline { font-family: var(--font-display); color: var(--accent-text); font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-bottom: 1rem; }
+  .hero h1 { max-width: 16ch; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.15; }
   .honey-label, section :global(.honey) { color: var(--accent-text); }
   section :global(.sweet) { color: var(--accent-text); font-weight: 400; }
   .lede { font-size: clamp(1.15rem, 1.8vw, 1.3rem); color: var(--muted); max-width: 38rem; }
