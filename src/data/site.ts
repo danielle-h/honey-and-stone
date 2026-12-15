@@ -5,7 +5,7 @@ export const site = {
   owner: 'Danielle Honigstein',
   tagline: 'The art and architecture of code',
   description:
-    'Danielle Honigstein is a physicist and freelance developer who builds intuitive, reliable apps, websites, research software and hardware-connected systems.',
+    'Danielle Honigstein is a physicist and freelance developer who builds apps, websites, research software and hardware-connected systems for labs, startups and teams.',
   url: 'https://honey-and-stone.com',
   email: 'danielle@honey-and-stone.com',
   personalSite: 'https://danielle-honig.com',

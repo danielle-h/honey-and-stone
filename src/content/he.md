@@ -7,7 +7,7 @@
 
 # The browser tab title, and the description search engines and link previews show.
 title: "Honey & Stone · דניאל הוניגשטיין, פיתוח תוכנה עצמאי"
-description: "דניאל הוניגשטיין, פיזיקאית ומפתחת עצמאית: אפליקציות, אתרים, תוכנה למחקר ומערכות שמשלבות חומרה ותוכנה."
+description: "דניאל הוניגשטיין, פיזיקאית ומפתחת עצמאית: אפליקציות, אתרים, תוכנה למחקר ומערכות שמשלבות חומרה ותוכנה, למעבדות, לסטארטאפים ולצוותים."
 
 # ── Top of the page ──
 hero:
