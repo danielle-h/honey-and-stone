@@ -13,7 +13,7 @@
 }
 
 :root[lang='he'] {
-  --font-display: "Literata Variable", "Frank Ruhl Hebrew", "Frank Ruhl Libre Variable", Georgia, serif;
+  --font-display: "Literata Variable", "Literata Fallback Georgia", "Literata Fallback Noto", "Frank Ruhl Hebrew", "Frank Ruhl Libre Variable", Georgia, serif;
   /* Labels and buttons: Hebrew font first, so spaces and brackets aren't monospace-wide. */
   --font-mono: "Frank Ruhl Hebrew", "Frank Ruhl Libre Variable", "JetBrains Mono", ui-monospace, monospace;
 }

@@ -10,6 +10,26 @@
   font-display: swap;
 }
 
+/* Stand-ins for Literata while it loads, sized to take up the same space (numbers from
+   @capsizecss/metrics), so the page doesn't jump when Literata arrives. Georgia on computers
+   and iPhones, Noto Serif on Android. */
+@font-face {
+  font-family: "Literata Fallback Georgia";
+  src: local("Georgia");
+  size-adjust: 107.67%;
+  ascent-override: 109.31%;
+  descent-override: 28.61%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Literata Fallback Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  size-adjust: 99.79%;
+  ascent-override: 117.95%;
+  descent-override: 30.86%;
+  line-gap-override: 0%;
+}
+
 :root {
   --hs-honey: #D9962B;
   --hs-honey-light: #E6B04A;
@@ -25,7 +45,7 @@
   --hs-line: #D9D3C9;
   --hs-mist: #B8B2AA;
 
-  --font-display: "Literata Variable", Georgia, "Times New Roman", serif;
+  --font-display: "Literata Variable", "Literata Fallback Georgia", "Literata Fallback Noto", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --radius: 6px;
 
@@ -182,6 +202,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 [dir='rtl'] footer.stone {
   direction: ltr;
   /* Keep the English fonts here; the Hebrew page changes them for its own content. */
-  --font-display: "Literata Variable", Georgia, "Times New Roman", serif;
+  --font-display: "Literata Variable", "Literata Fallback Georgia", "Literata Fallback Noto", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }

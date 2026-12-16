@@ -1,6 +1,10 @@
 ---
 import '@fontsource-variable/literata/opsz.css';
 import '../styles/global.css';
+// The heading fonts, fetched early (preload) so they're ready when the page first draws.
+// Without this the page first shows a stand-in font, then jumps when the real one arrives.
+import literataUrl from '@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url';
+import frankRuhlHebrewUrl from '@fontsource-variable/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -39,6 +43,8 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
+    <link rel="preload" href={literataUrl} as="font" type="font/woff2" crossorigin />
+    {lang === 'he' && <link rel="preload" href={frankRuhlHebrewUrl} as="font" type="font/woff2" crossorigin />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Hidden pages (404, thank-you) get no canonical address: the 404 page's would be /404/, which doesn't exist. */}
