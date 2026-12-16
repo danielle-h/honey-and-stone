@@ -12,9 +12,9 @@ hero:
   # The tagline, above the heading.
   tagline: "The art and architecture of code"
   # The heading: what I make.
-  heading: "Apps*,* research software *&* connected devices"
+  heading: "Apps, websites & lab software, *built by a physicist who codes*"
   # For whom, shown larger, then a second paragraph about me.
-  offer: "For labs, startups and teams, from the first prototype to release and the updates after."
+  offer: "For labs, startups and teams: from the first prototype to release and the updates after."
   lede: "I'm Danielle Honigstein, PhD: a physicist, a programmer and a creative thinker, at my best where science, technology and people come together."
   primaryButton: Start a project
   secondaryButton: See the work
