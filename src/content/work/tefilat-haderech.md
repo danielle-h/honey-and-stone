@@ -1,6 +1,6 @@
 ---
 title: Auto Tefilat HaDerech
-client: Own product
+client: Own product, open source
 role: Design, development and publishing
 years: "2023–today"
 summary: An app that plays a recording of the traveller's prayer at the right moment, so drivers never have to stop the car to say it.
@@ -11,6 +11,8 @@ imageAlt: Auto Tefilat HaDerech app icon
 links:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech
+  - label: Source code
+    url: https://github.com/danielle-h/auto-tefilat-haderech
   - label: Privacy policy
     url: /privacy/tefilat-haderech/
   - label: How I built it
