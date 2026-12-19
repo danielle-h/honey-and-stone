@@ -1,6 +1,6 @@
 ---
 title: Space Short
-client: Personal project
+client: Personal project, open source
 role: Game design and development
 years: "2023"
 summary: "A space shooter made in Unity: 10 levels, 2 bosses, no distractions. Playable in the browser, with keyboard and touch controls."

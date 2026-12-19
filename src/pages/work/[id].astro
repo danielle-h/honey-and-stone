@@ -43,6 +43,14 @@ const d = entry.data;
         <div class="prose">
           <Content />
         </div>
+        {d.posts.length > 0 && (
+          <aside class="posts" aria-labelledby="posts-heading">
+            <h2 id="posts-heading">Written about it</h2>
+            <ul>
+              {d.posts.map((p) => <li><a href={p.url}>{p.title} ↗</a></li>)}
+            </ul>
+          </aside>
+        )}
       </div>
     </div>
 
@@ -69,6 +77,10 @@ const d = entry.data;
   /* "As seen on" badges at the end of a case study: white on the dark theme, navy on the light one. */
   .prose :global(.badge) { display: inline-block; margin-top: 0.5rem; }
   .prose :global(.badge img) { max-width: 100%; height: auto; }
+  /* Blog posts about the project: a short list of links after the case study. */
+  .posts { max-width: 42rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .posts h2 { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 1rem; }
+  .posts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
   .next { padding-block: 3.5rem; }
   .next .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .next h2 { margin: 0; }

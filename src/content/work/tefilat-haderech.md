@@ -15,8 +15,15 @@ links:
     url: https://github.com/danielle-h/auto-tefilat-haderech
   - label: Privacy policy
     url: /privacy/tefilat-haderech/
-  - label: How I built it
+posts:
+  - title: A prayer for the way
     url: https://danielle-honig.com/flutter/2023/12/08/a-prayer-for-the-way.html
+  - title: Pick a file and copy it in Flutter
+    url: https://danielle-honig.com/flutter/file/2023/12/15/pick-file-copy-flutter.html
+  - title: Slide-in animation in a column in Flutter
+    url: https://danielle-honig.com/flutter/animation/2023/12/22/slide-in-animation-flutter.html
+  - title: Adding a curve to animations in Flutter
+    url: https://danielle-honig.com/flutter/animation/2024/01/11/adding-a-curve-flutter.html
 ---
 ## The problem
 

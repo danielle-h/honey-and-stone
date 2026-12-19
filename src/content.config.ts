@@ -17,6 +17,8 @@ const work = defineCollection({
     imageAlt: z.string().optional(),
     featured: z.boolean().default(true),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    // Blog posts about the project, listed at the end of its page.
+    posts: z.array(z.object({ title: z.string(), url: z.string() })).default([]),
   }),
 });
 
