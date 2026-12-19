@@ -30,4 +30,6 @@ You choose when the prayer should play and the app reads it aloud at that moment
 
 ## Status
 
-Live on Google Play. A new version is on the way.
+The latest version is live on Google Play. I'm now gathering feedback from the people who use it, and that feedback will shape the next version.
+
+<a class="badge" href="https://theappshuk.com/apps/tefilat-haderech/?utm_campaign=maker_badge"><img class="only-dark" src="/badges/appshuk-badge-white.svg" alt="As seen on TheAppShuk.com" width="311" height="64" /><img class="only-light" src="/badges/appshuk-badge-navy.svg" alt="As seen on TheAppShuk.com" width="311" height="64" /></a>

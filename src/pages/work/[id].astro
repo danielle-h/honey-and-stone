@@ -66,6 +66,9 @@ const d = entry.data;
   .hero-img { margin: 0; border-radius: calc(var(--radius) * 2); overflow: hidden; border: 1px solid var(--line); background: var(--hs-stone) url('/brand/stone-tile.svg') repeat; display: grid; place-items: center; max-height: 32rem; }
   .hero-img img { max-height: 32rem; width: auto; }
   .body { padding-top: 2rem; }
+  /* "As seen on" badges at the end of a case study: white on the dark theme, navy on the light one. */
+  .prose :global(.badge) { display: inline-block; margin-top: 0.5rem; }
+  .prose :global(.badge img) { max-width: 100%; height: auto; }
   .next { padding-block: 3.5rem; }
   .next .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .next h2 { margin: 0; }
