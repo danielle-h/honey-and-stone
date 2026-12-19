@@ -7,7 +7,7 @@ summary: An app that plays a recording of the traveller's prayer at the right mo
 stack: [Flutter, Dart, Android, Recorded audio]
 order: 3
 image: /work/tefilat-haderech.png
-imageAlt: Auto Tefilat HaDerech app icon
+imageAlt: "Auto Tefilat HaDerech app icon: a sunset over the sea"
 links:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech
