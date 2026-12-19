@@ -3,8 +3,8 @@ title: Auto Tefilat HaDerech
 client: Own product
 role: Design, development and publishing
 years: "2023–today"
-summary: An app that reads the traveller's prayer aloud at the right moment, so drivers never have to stop the car to say it.
-stack: [Flutter, Dart, Android, Text-to-speech audio]
+summary: An app that plays a recording of the traveller's prayer at the right moment, so drivers never have to stop the car to say it.
+stack: [Flutter, Dart, Android, Recorded audio]
 order: 3
 image: /work/tefilat-haderech.png
 imageAlt: Auto Tefilat HaDerech app icon
@@ -22,7 +22,7 @@ In Jewish tradition, the traveller's prayer (Tefilat HaDerech) is said only afte
 
 ## The app
 
-You choose when the prayer should play and the app reads it aloud at that moment, on time, while you keep your hands on the wheel.
+You choose when the prayer should play and the app plays a recording of it at that moment, on time, while you keep your hands on the wheel.
 
 - Choice of voice (male or female)
 - Hebrew and English
