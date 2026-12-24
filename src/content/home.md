@@ -131,11 +131,11 @@ testimonials:
       role: data scientist, former colleague at the Weizmann Olfaction Lab
       url: https://evamishor.com/
     - quote: |
-        I had the pleasure of working with Danielle Honigstein at Sniff Logic, where she worked as a software developer under my management.
+        I have the pleasure of working with Danielle Honigstein at Sniff Logic, where she works as a software developer under my management.
 
         Danielle is an outstanding programmer who combines excellent technical skills with a deep understanding of the science behind the software she develops. Her ability to bridge the gap between scientific concepts and software implementation is a rare and particularly valuable quality.
       more: |
-        Beyond her technical abilities, Danielle is attentive, thoughtful, and genuinely caring. She listens carefully, understands the needs of others, and brings her own perspective and professional judgment to the table. Her opinions were highly valued and played an important role in our decision-making processes.
+        Beyond her technical abilities, Danielle is attentive, thoughtful, and genuinely caring. She listens carefully, understands the needs of others, and brings her own perspective and professional judgment to the table. Her opinions are highly valued and play an important role in our decision-making processes.
 
         She is serious, dedicated, hardworking, and reliable. She approaches challenges with commitment and responsibility, and consistently delivers high-quality work.
 
