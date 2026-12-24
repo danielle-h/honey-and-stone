@@ -129,6 +129,9 @@ testimonials:
       name: Eva Mishor, PhD
       role: data scientist, former colleague at the Weizmann Olfaction Lab
       url: https://evamishor.com/
+    - quote: "Danielle is an outstanding programmer who combines excellent technical skills with a deep understanding of the science behind the software she develops. Her ability to bridge the gap between scientific concepts and software implementation is a rare and particularly valuable quality. … She approaches challenges with commitment and responsibility, and consistently delivers high-quality work."
+      name: Liron Pinchover
+      role: my manager at Sniff Logic
 
 # ── Writing & videos ──
 writing:
