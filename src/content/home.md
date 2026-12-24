@@ -120,9 +120,15 @@ teaching:
 #   - quote: "Danielle turned our idea into an app our users love."
 #     name: Jane Doe
 #     role: CTO, Example Ltd
+#     url: https://example.com   (optional: links the name)
+# The Hebrew page shows the same quotes, in English.
 testimonials:
   label: Kind words
-  quotes: []
+  quotes:
+    - quote: "I had the pleasure of working with Danielle for several years on various projects. She is sharp, focused and extremely capable, bringing each project, as complicated and messy as they are, to a clean, robust finish line. And on a personal note, a person that is a pleasure to brainstorm with, always positive, always fun."
+      name: Eva Mishor, PhD
+      role: data scientist, former colleague at the Weizmann Olfaction Lab
+      url: https://evamishor.com/
 
 # ── Writing & videos ──
 writing:

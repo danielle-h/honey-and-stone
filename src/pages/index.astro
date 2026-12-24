@@ -2,6 +2,7 @@
 // Layout of the home page. The text comes from src/content/home.md.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Quotes from '../components/Quotes.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { site, socials } from '../data/site';
 import { frontmatter as home } from '../content/home.md';
@@ -158,14 +159,7 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
     <section class="section section--alt">
       <div class="wrap">
         <p class="label">{testimonials.label}</p>
-        <div class="quotes">
-          {testimonials.quotes.map((t: any) => (
-            <figure>
-              <blockquote>“{t.quote}”</blockquote>
-              <figcaption><strong>{t.name}</strong>, {t.role}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <Quotes quotes={testimonials.quotes} />
       </div>
     </section>
   )}
@@ -258,9 +252,6 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
   .talk-title { grid-column: 1; grid-row: 2; color: var(--muted); font-size: 0.98rem; }
   .talk-year { grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); align-self: center; }
 
-  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
-  .quotes blockquote { margin: 0 0 1rem; font-size: 1.25rem; }
-  .quotes figcaption { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
 
   .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .posts li { border-bottom: 1px solid var(--line); }

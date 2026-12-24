@@ -1,0 +1,22 @@
+---
+// Recommendations from people I've worked with. The text is in src/content/home.md, used by both home pages.
+interface Props {
+  quotes: { quote: string; name: string; role: string; url?: string }[];
+}
+const { quotes } = Astro.props;
+---
+<div class="quotes">
+  {quotes.map((t) => (
+    <figure dir="ltr" lang="en">
+      <blockquote>“{t.quote}”</blockquote>
+      <figcaption><strong>{t.url ? <a href={t.url}>{t.name}</a> : t.name}</strong>, {t.role}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2rem; }
+  figure { margin: 0; max-width: 46rem; text-align: left; }
+  blockquote { margin: 0 0 1rem; font-size: 1.25rem; }
+  figcaption { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+</style>
