@@ -1,22 +1,40 @@
 ---
 // Recommendations from people I've worked with. The text is in src/content/home.md, used by both home pages.
 interface Props {
-  quotes: { quote: string; name: string; role: string; url?: string }[];
+  /** `more` is the rest of a long recommendation, shown by "Read more". An empty line starts a new paragraph. */
+  quotes: { quote: string; more?: string; name: string; role: string; url?: string }[];
 }
 const { quotes } = Astro.props;
+const paragraphs = (s: string) => s.trim().split(/\n\s*\n/);
 ---
 <div class="quotes">
   {quotes.map((t) => (
     <figure dir="ltr" lang="en">
-      <blockquote>“{t.quote}”</blockquote>
+      <blockquote>{paragraphs(t.quote).map((p) => <p>{p}</p>)}</blockquote>
+      {t.more && (
+        <details>
+          <summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+          <blockquote>{paragraphs(t.more).map((p) => <p>{p}</p>)}</blockquote>
+        </details>
+      )}
       <figcaption><strong>{t.url ? <a href={t.url}>{t.name}</a> : t.name}</strong>, {t.role}</figcaption>
     </figure>
   ))}
 </div>
 
 <style>
-  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2rem; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2rem; align-items: start; }
   figure { margin: 0; max-width: 46rem; text-align: left; }
   blockquote { margin: 0 0 1rem; font-size: 1.25rem; }
+  blockquote p { margin: 0 0 0.75rem; }
+  blockquote p:last-child { margin-bottom: 0; }
+  /* The quotation marks. While "Read more" is open, the closing one is only at the very end. */
+  figure > blockquote p:first-child::before { content: '“'; }
+  blockquote p:last-child::after { content: '”'; }
+  figure:has(details[open]) > blockquote p:last-child::after { content: none; }
+  details { margin-bottom: 1rem; }
+  details blockquote { margin: 0.75rem 0 0; }
+  summary { width: fit-content; cursor: pointer; font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-text); }
+  details[open] .when-closed, details:not([open]) .when-open { display: none; }
   figcaption { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
 </style>
