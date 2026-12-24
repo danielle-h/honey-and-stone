@@ -30,7 +30,7 @@ highlights:
   - title: Physicist
     text: PhD in applied physics
 
-# ── Kind words (hidden while the list is empty) ──
+# ── Recommendations (hidden while the list is empty) ──
 # Add real quotes here, with permission. Example:
 #   - quote: "Danielle turned our idea into an app our users love."
 #     name: Jane Doe
@@ -39,7 +39,7 @@ highlights:
 #     more: "The rest of a long one."   (optional: opens with "Read more")
 # The Hebrew page shows the same quotes, in English.
 testimonials:
-  label: Kind words
+  label: Working with me
   quotes:
     - quote: |
         I have the pleasure of working with Danielle Honigstein at Sniff Logic, where she works as a software developer under my management.
@@ -56,7 +56,7 @@ testimonials:
       url: https://www.linkedin.com/in/liron-pinchover-846716307/
     - quote: "I had the pleasure of working with Danielle for several years on various projects. She is sharp, focused and extremely capable, bringing each project, as complicated and messy as they are, to a clean, robust finish line. And on a personal note, a person that is a pleasure to brainstorm with, always positive, always fun."
       name: Eva Mishor, PhD
-      role: data scientist, former colleague at the Weizmann Olfaction Lab
+      role: founder and data scientist, former colleague at the Weizmann Olfaction Lab
       url: https://evamishor.com/
 
 # ── What I do ──
