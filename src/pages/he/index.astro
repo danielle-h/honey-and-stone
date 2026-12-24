@@ -60,6 +60,16 @@ const { hero, services, work: workText, teaching, contact } = he;
     </div>
   </section>
 
+  <!-- Recommendations -->
+  {home.testimonials.quotes?.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <p class="label">{he.testimonials.label}</p>
+        <Quotes quotes={home.testimonials.quotes} />
+      </div>
+    </section>
+  )}
+
   <!-- Projects (the cards are in English) -->
   <section id="work" class="section section--alt">
     <div class="wrap">
@@ -83,15 +93,6 @@ const { hero, services, work: workText, teaching, contact } = he;
       <p class="section-lede">{teaching.text}</p>
     </div>
   </section>
-
-  {home.testimonials.quotes?.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <p class="label">{he.testimonials.label}</p>
-        <Quotes quotes={home.testimonials.quotes} />
-      </div>
-    </section>
-  )}
 
   <!-- Contact -->
   <section id="contact" class="section section--alt">

@@ -71,6 +71,16 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
     </div>
   </section>
 
+  <!-- Kind words: high up, so visitors see them without scrolling far -->
+  {testimonials.quotes?.length > 0 && (
+    <section class="section section--alt">
+      <div class="wrap">
+        <p class="label">{testimonials.label}</p>
+        <Quotes quotes={testimonials.quotes} />
+      </div>
+    </section>
+  )}
+
   <!-- Services -->
   <section id="services" class="section">
     <div class="wrap">
@@ -154,15 +164,6 @@ const { hero, highlights, services, work: workText, process, teaching, testimoni
       </div>
     </div>
   </section>
-
-  {testimonials.quotes?.length > 0 && (
-    <section class="section section--alt">
-      <div class="wrap">
-        <p class="label">{testimonials.label}</p>
-        <Quotes quotes={testimonials.quotes} />
-      </div>
-    </section>
-  )}
 
   <!-- Writing -->
   <section class="section">

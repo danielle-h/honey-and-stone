@@ -35,6 +35,10 @@ services:
     - title: אינטראקטיבי וויזואלי
       text: "משחקים, אנימציה וויזואליה גנרטיבית, כשהתוכנה צריכה גם להרגיש טוב, ולא רק לעבוד."
 
+# ── Recommendations (the quotes are in home.md, in English) ──
+testimonials:
+  label: המלצות
+
 # ── Projects ──
 work:
   label: פרויקטים נבחרים
@@ -46,10 +50,6 @@ teaching:
   label: הרצאות וסדנאות
   heading: אני מלמדת את מה שאני בונה
   text: "אני מלמדת במשותף קורס מבוא לאוטומציה במעבדה כמרצה חיצונית, לימדתי מדעי המחשב בתיכון, ומרצה בכנסים ובמיטאפים. אני מעבירה הרצאות וסדנאות מעשיות לצוותים, למעבדות ולקהילות, למשל סדנת Git לצוותים ולמעבדות, או הרצאת מבוא לאוטומציה במעבדה."
-
-# ── Recommendations (the quotes are in home.md, in English) ──
-testimonials:
-  label: המלצות
 
 # ── Contact ──
 contact:
