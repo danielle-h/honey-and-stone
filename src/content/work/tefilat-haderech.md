@@ -41,4 +41,6 @@ You choose when the prayer should play and the app plays a recording of it at th
 
 The latest version is live on Google Play. It's installed on about 600 devices, and more than 250 people use it every month. I'm now gathering their feedback, which will shape the next version.
 
+Do you use the app? Tell me what you think: [feedback form in English](https://forms.gle/wS58xQxBBLLSxdxYA) or <a href="https://forms.gle/HrARvKDBNCMfKbrZ9"><bdi lang="he">בעברית</bdi></a>.
+
 <a class="badge" href="https://theappshuk.com/apps/tefilat-haderech/?utm_campaign=maker_badge"><img class="only-dark" src="/badges/appshuk-badge-white.svg" alt="As seen on TheAppShuk.com" width="311" height="64" /><img class="only-light" src="/badges/appshuk-badge-navy.svg" alt="As seen on TheAppShuk.com" width="311" height="64" /></a>
