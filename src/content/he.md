@@ -17,9 +17,11 @@ hero:
   heading: "אפליקציות, אתרים & תוכנה למעבדות, *מפיזיקאית שמתכנתת*"
   # For whom, shown larger, then a second paragraph about me.
   offer: "למעבדות, לסטארטאפים ולצוותים: מאב הטיפוס הראשון ועד ההשקה והעדכונים שאחריה."
-  lede: "אני ד״ר דניאל הוניגשטיין: פיזיקאית, מתכנתת ובעלת חשיבה יצירתית, ואני במיטבי במקום שבו מדע, טכנולוגיה ואנשים נפגשים."
+  lede: "אני ד״ר דניאל הוניגשטיין, ואני במיטבי במקום שבו מדע, טכנולוגיה ואנשים נפגשים."
   primaryButton: בואו נדבר
   secondaryButton: הפרויקטים (באנגלית)
+  # The small line under the buttons, with [the project name] as a link. The quote after it comes from home.md, in English.
+  proof: "הובלתי את הפיתוח של [SMELLiT], אפליקציית מחקר עם כ-2,000 משתמשים ביותר מ-10 מדינות."
 
 # ── What I do ──
 services:

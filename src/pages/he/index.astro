@@ -17,6 +17,8 @@ const work = (await getCollection('work'))
 // Headings: *stars* in he.md mark words shown in honey colour.
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const honey = (s: string, cls = 'honey') => escape(s).replace(/\*([^*]+)\*/g, `<span class="${cls}">$1</span>`);
+// The line under the buttons: [square brackets] mark the link.
+const linked = (s: string, url: string) => escape(s).replace(/\[([^\]]+)\]/, `<a href="${url}">$1</a>`);
 
 const linkedin = socials.find((s) => s.label === 'LinkedIn')!;
 const { hero, services, work: workText, teaching, contact } = he;
@@ -34,6 +36,10 @@ const { hero, services, work: workText, teaching, contact } = he;
         <div class="actions">
           <a class="btn btn--primary" href="#contact">{hero.primaryButton}</a>
           <a class="btn btn--ghost" href="#work">{hero.secondaryButton}</a>
+        </div>
+        <div class="proof">
+          <p set:html={linked(hero.proof, home.hero.proofUrl)} />
+          <p><bdi lang="en">“{home.hero.proofQuote}” – {home.hero.proofBy}</bdi></p>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true">
@@ -148,6 +154,16 @@ const { hero, services, work: workText, teaching, contact } = he;
   /* What I offer: the first thing to read after the tagline. */
   .offer { font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--text); max-width: 36rem; margin-bottom: 1.25rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  /* A result and a few words from a recommendation, small, under the buttons. */
+  .proof { margin-top: 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--muted); max-width: 36rem; }
+  .proof p { margin: 0 0 0.35rem; }
+  /* Phones: both buttons in one row and less space at the top, so these lines start on the first screen. */
+  @media (max-width: 480px) {
+    .hero { padding-top: 5rem; }
+    .actions { gap: 0.6rem; margin-top: 1.5rem; }
+    .actions .btn { padding-inline: 0.9rem; font-size: 0.875rem; }
+    .proof { margin-top: 1.1rem; }
+  }
   .hero-mark img { width: clamp(180px, 20vw, 260px); }
 
   .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); overflow: hidden; margin-top: 2.5rem; }

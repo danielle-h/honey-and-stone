@@ -15,9 +15,15 @@ hero:
   heading: "Apps, websites & lab software, *built by a physicist who codes*"
   # For whom, shown larger, then a second paragraph about me.
   offer: "For labs, startups and teams: from the first prototype to release and the updates after."
-  lede: "I'm Danielle Honigstein, PhD: a physicist, a programmer and a creative thinker, at my best where science, technology and people come together."
+  lede: "I'm Danielle Honigstein, PhD. I'm at my best where science, technology and people come together."
   primaryButton: Start a project
   secondaryButton: See the work
+  # The small lines under the buttons: a result, with [the project name] as a link to its page, and a few words from a recommendation.
+  proof: "Led development of [SMELLiT], a research app with about 2,000 users in more than 10 countries."
+  proofUrl: /work/smellit/
+  # Also shown on the Hebrew page, in English.
+  proofQuote: An outstanding programmer
+  proofBy: Liron Pinchover, CEO, Sniff Logic
 
 # ── The four boxes under the top section ──
 highlights:
