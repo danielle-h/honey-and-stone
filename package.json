@@ -16,7 +16,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/frank-ruhl-libre": "^5.3.0",
-    "@fontsource-variable/literata": "^5.3.0",
+    "@fontsource-variable/literata": "^6.0.2",
     "astro": "^7.4.14"
   },
   "devDependencies": {
